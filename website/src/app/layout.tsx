@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import { Noto_Sans_Devanagari, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const notoSans = Noto_Sans_Devanagari({
@@ -8,8 +8,8 @@ const notoSans = Noto_Sans_Devanagari({
   subsets: ["devanagari", "latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["latin"],
 });
 
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF9F6",
+  themeColor: "#FAF7F0",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${notoSans.variable} ${geistMono.variable} bg-background antialiased`}>
+    <html lang="en" className={`${notoSans.variable} ${playfairDisplay.variable} bg-background antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Analytics />

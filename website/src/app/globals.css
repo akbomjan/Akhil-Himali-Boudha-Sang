@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FAF9F6;
-  --foreground: #29252D;
-  --brand-primary: #382052;
-  --brand-secondary: #68418C;
+  --background: #FAF7F0;
+  --foreground: #30272A;
+  --brand-primary: #641E32;
+  --brand-secondary: #812B43;
   --brand-accent: #C6A15B;
-  --surface: #F0EDE7;
+  --surface: color-mix(in srgb, var(--background) 94%, var(--brand-accent) 6%);
   color-scheme: light;
 }
 
@@ -18,8 +18,8 @@
   --color-accent: var(--brand-accent);
   --color-surface: var(--surface);
   --font-sans: var(--font-noto-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-noto-sans);
+  --font-mono: var(--font-noto-sans);
+  --font-serif: var(--font-playfair-display);
 }
 
 * {
@@ -67,7 +67,7 @@ a:focus-visible {
 }
 
 .section-pad {
-  padding-block: 112px;
+  padding-block: 72px;
 }
 
 .skip-link {
@@ -89,11 +89,11 @@ a:focus-visible {
   position: relative;
   z-index: 10;
   background: var(--background);
-  border-bottom: 1px solid rgb(56 32 82 / 10%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 12%, transparent);
 }
 
 .header-inner {
-  min-height: 88px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -126,14 +126,14 @@ a:focus-visible {
 }
 
 .brand-name {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 650;
   letter-spacing: 0.01em;
 }
 
 .brand-subtitle {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -147,14 +147,16 @@ a:focus-visible {
 
 .desktop-nav a {
   color: var(--foreground);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 550;
   white-space: nowrap;
   transition: color 160ms ease;
 }
 
 .desktop-nav a:hover,
-.footer-navigation a:hover {
+.desktop-nav a:active,
+.footer-navigation a:hover,
+.footer-navigation a:active {
   color: var(--brand-secondary);
 }
 
@@ -163,9 +165,15 @@ a:focus-visible {
   align-items: center;
   gap: 8px;
   color: var(--brand-primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 650;
   white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.header-contact:hover,
+.header-contact:active {
+  color: var(--brand-secondary);
 }
 
 .menu-toggle,
@@ -175,7 +183,7 @@ a:focus-visible {
 
 .hero {
   position: relative;
-  min-height: 620px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -191,21 +199,21 @@ a:focus-visible {
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(56 32 82 / 88%) 0%, rgb(56 32 82 / 65%) 41%, rgb(56 32 82 / 15%) 100%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-primary) 90%, transparent) 0%, color-mix(in srgb, var(--brand-primary) 68%, transparent) 42%, color-mix(in srgb, var(--brand-primary) 18%, transparent) 100%);
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
-  padding-block: 90px;
+  padding-block: 72px;
 }
 
 .section-kicker {
-  margin: 0 0 22px;
+  margin: 0 0 16px;
   color: var(--brand-secondary);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.16em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -217,10 +225,10 @@ a:focus-visible {
 .hero h1 {
   max-width: 780px;
   margin: 0;
-  font-size: clamp(48px, 7vw, 88px);
-  font-weight: 450;
-  letter-spacing: -0.065em;
-  line-height: 1.04;
+  font-size: clamp(56px, 6vw, 68px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 .hero-supporting {
@@ -239,13 +247,13 @@ a:focus-visible {
 }
 
 .button {
-  min-height: 52px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 0 22px;
-  font-size: 13px;
+  gap: 12px;
+  padding: 0 20px;
+  font-size: 15px;
   font-weight: 650;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
@@ -268,7 +276,7 @@ a:focus-visible {
   align-items: center;
   gap: 11px;
   color: var(--background);
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .image-disclaimer {
@@ -278,15 +286,15 @@ a:focus-visible {
   bottom: 15px;
   margin: 0;
   color: var(--background);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.03em;
 }
 
 .intro-section {
   display: grid;
   grid-template-columns: 1fr 0.8fr;
-  gap: clamp(48px, 10vw, 150px);
-  padding-block: 112px 120px;
+  gap: clamp(40px, 8vw, 108px);
+  padding-block: 72px 80px;
 }
 
 .intro-heading h2,
@@ -297,7 +305,7 @@ a:focus-visible {
 .involved-inner h2 {
   margin: 0;
   color: var(--brand-primary);
-  font-size: clamp(34px, 4.2vw, 54px);
+  font-size: clamp(36px, 3.6vw, 44px);
   font-weight: 430;
   letter-spacing: -0.05em;
   line-height: 1.13;
@@ -311,8 +319,8 @@ a:focus-visible {
 .intro-copy p {
   margin: 0 0 20px;
   color: var(--foreground);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .intro-copy .intro-lead {
@@ -327,7 +335,7 @@ a:focus-visible {
   gap: 10px;
   margin-top: 6px;
   color: var(--brand-secondary);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
 }
 
@@ -361,29 +369,29 @@ a:focus-visible {
   max-width: 380px;
   margin: 0 0 5px;
   color: var(--background);
-  font-size: 14px;
-  line-height: 1.8;
-  opacity: 0.84;
+  font-size: 16px;
+  line-height: 1.65;
+  opacity: 0.88;
 }
 
 .pillar-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
-  margin-top: 72px;
-  border-top: 1px solid rgb(250 249 246 / 28%);
+  margin-top: 36px;
+  border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
 }
 
 .pillar-item {
   position: relative;
-  min-height: 260px;
-  padding: 30px 28px 28px 0;
-  border-bottom: 1px solid rgb(250 249 246 / 28%);
+  min-height: 220px;
+  padding: 24px 22px 24px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
 }
 
 .pillar-item + .pillar-item {
   padding-left: 28px;
-  border-left: 1px solid rgb(250 249 246 / 28%);
+  border-left: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
 }
 
 .pillar-icon {
@@ -391,7 +399,7 @@ a:focus-visible {
   height: 42px;
   display: grid;
   place-items: center;
-  margin-bottom: 27px;
+  margin-bottom: 18px;
   color: var(--brand-accent);
 }
 
@@ -399,8 +407,8 @@ a:focus-visible {
   max-width: 230px;
   margin: 0 0 11px;
   color: var(--background);
-  font-size: 18px;
-  font-weight: 580;
+  font-size: 22px;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -408,9 +416,9 @@ a:focus-visible {
   max-width: 255px;
   margin: 0;
   color: var(--background);
-  font-size: 13px;
-  line-height: 1.75;
-  opacity: 0.78;
+  font-size: 15px;
+  line-height: 1.65;
+  opacity: 0.88;
 }
 
 .pillar-link {
@@ -421,7 +429,7 @@ a:focus-visible {
 }
 
 .academy-section {
-  padding-block: 112px 0;
+  padding-block: 72px 0;
   background: var(--background);
 }
 
@@ -430,12 +438,12 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr 0.85fr;
   align-items: center;
-  gap: clamp(50px, 9vw, 132px);
+  gap: clamp(40px, 7vw, 96px);
 }
 
 .feature-image-wrap {
   position: relative;
-  min-height: 480px;
+  min-height: 420px;
   overflow: hidden;
   background: var(--surface);
 }
@@ -452,7 +460,7 @@ a:focus-visible {
   padding: 6px 9px;
   color: var(--foreground);
   background: var(--background);
-  font-size: 10px;
+  font-size: 14px;
   letter-spacing: 0.015em;
 }
 
@@ -467,8 +475,8 @@ a:focus-visible {
 .feature-copy p {
   margin: 0 0 17px;
   color: var(--foreground);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .feature-copy p.feature-lead {
@@ -479,17 +487,17 @@ a:focus-visible {
 
 .heritage-grid {
   grid-template-columns: 0.85fr 1fr;
-  padding-block: 124px 112px;
+  padding-block: 80px 72px;
 }
 
 .heritage-image {
-  min-height: 430px;
+  min-height: 400px;
 }
 
 .nepal-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 500px;
+  min-height: 440px;
   background: var(--surface);
 }
 
@@ -507,7 +515,7 @@ a:focus-visible {
 .nepal-copy {
   max-width: 700px;
   align-self: center;
-  padding: 72px clamp(34px, 8vw, 120px);
+  padding: 56px clamp(34px, 7vw, 100px);
 }
 
 .nepal-copy h2 {
@@ -516,14 +524,14 @@ a:focus-visible {
 
 .nepal-copy > p:not(.section-kicker):not(.photo-caption) {
   margin: 0 0 19px;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .photo-caption {
   margin: 27px 0 0;
   color: var(--foreground);
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.6;
   opacity: 0.75;
 }
@@ -547,8 +555,8 @@ a:focus-visible {
 .impact-intro > p:last-child {
   max-width: 480px;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .impact-list {
@@ -563,13 +571,13 @@ a:focus-visible {
   justify-content: space-between;
   gap: 24px;
   padding-block: 21px;
-  border-bottom: 1px solid rgb(56 32 82 / 23%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 23%, transparent);
   color: var(--brand-primary);
   font-size: 17px;
 }
 
 .impact-list li:first-child {
-  border-top: 1px solid rgb(56 32 82 / 23%);
+  border-top: 1px solid color-mix(in srgb, var(--brand-primary) 23%, transparent);
 }
 
 .impact-list svg {
@@ -592,7 +600,7 @@ a:focus-visible {
 .news-note {
   max-width: 250px;
   color: var(--foreground);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -600,10 +608,10 @@ a:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 22px;
-  margin-top: 48px;
-  padding: 30px 0;
-  border-top: 1px solid rgb(56 32 82 / 22%);
-  border-bottom: 1px solid rgb(56 32 82 / 22%);
+  margin-top: 36px;
+  padding: 24px 0;
+  border-top: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
 }
 
 .news-empty-icon {
@@ -618,47 +626,47 @@ a:focus-visible {
 .news-empty h3 {
   margin: 0 0 5px;
   color: var(--brand-primary);
-  font-size: 17px;
+  font-size: 21px;
   font-weight: 600;
 }
 
 .news-empty p {
   margin: 0;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .news-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 48px;
+  gap: 24px;
+  margin-top: 36px;
 }
 
 .news-card {
   padding-block: 22px;
-  border-top: 1px solid rgb(56 32 82 / 25%);
+  border-top: 1px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);
 }
 
 .news-date {
   color: var(--brand-secondary);
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-family: var(--font-noto-sans), sans-serif;
+  font-size: 14px;
 }
 
 .news-card h3 {
   color: var(--brand-primary);
-  font-size: 19px;
+  font-size: 22px;
   line-height: 1.35;
 }
 
 .news-card > p:last-child {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.7;
 }
 
 .involved-section {
-  padding-block: 82px;
+  padding-block: 64px;
   color: var(--background);
   background: var(--brand-primary);
 }
@@ -698,7 +706,7 @@ a:focus-visible {
 }
 
 .site-footer {
-  padding-top: 72px;
+  padding-top: 56px;
   color: var(--background);
   background: var(--brand-primary);
 }
@@ -706,8 +714,8 @@ a:focus-visible {
 .footer-main {
   display: grid;
   grid-template-columns: 1.1fr 0.65fr 0.9fr;
-  gap: 70px;
-  padding-bottom: 64px;
+  gap: 48px;
+  padding-bottom: 48px;
 }
 
 .brand-light {
@@ -720,7 +728,7 @@ a:focus-visible {
 
 .footer-slogan {
   margin: 28px 0 4px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .footer-nepali {
@@ -733,7 +741,7 @@ a:focus-visible {
 .footer-label {
   margin: 0 0 19px;
   color: var(--brand-accent);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -750,7 +758,7 @@ a:focus-visible {
 .footer-contact-copy p,
 .contact-details-note {
   color: var(--background);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
   opacity: 0.82;
 }
@@ -762,7 +770,7 @@ a:focus-visible {
 
 .contact-details-note {
   display: block;
-  font-size: 11px;
+  font-size: 14px;
   opacity: 0.65;
 }
 
@@ -772,7 +780,7 @@ a:focus-visible {
   gap: 9px;
   margin-top: 19px;
   color: var(--brand-accent);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -782,23 +790,56 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid rgb(250 249 246 / 25%);
+  border-top: 1px solid color-mix(in srgb, var(--background) 25%, transparent);
   color: var(--background);
-  font-size: 10px;
+  font-size: 14px;
   opacity: 0.75;
+}
+
+@media (min-width: 1201px) {
+  .header-contact {
+    display: none;
+  }
 }
 
 @media (max-width: 1200px) {
   .desktop-nav {
-    gap: 12px;
-  }
-
-  .desktop-nav a {
-    font-size: 10px;
+    display: none;
   }
 
   .header-contact {
-    display: none;
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    color: var(--brand-primary);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mobile-nav:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 24px 22px;
+    background: var(--background);
+  }
+
+  .mobile-nav a {
+    padding-block: 11px;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 12%, transparent);
+    color: var(--brand-primary);
+    font-size: 16px;
+  }
+
+  .mobile-nav a:hover,
+  .mobile-nav a:active {
+    color: var(--brand-secondary);
   }
 }
 
@@ -817,7 +858,7 @@ a:focus-visible {
     height: 44px;
     display: grid;
     place-items: center;
-    border: 1px solid rgb(56 32 82 / 22%);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 22%, transparent);
     color: var(--brand-primary);
     background: transparent;
     cursor: pointer;
@@ -832,9 +873,9 @@ a:focus-visible {
 
   .mobile-nav a {
     padding-block: 11px;
-    border-bottom: 1px solid rgb(56 32 82 / 12%);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-primary) 12%, transparent);
     color: var(--brand-primary);
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .pillar-grid {
@@ -875,11 +916,11 @@ a:focus-visible {
   }
 
   .section-pad {
-    padding-block: 76px;
+    padding-block: 48px;
   }
 
   .header-inner {
-    min-height: 74px;
+    min-height: 70px;
     gap: 16px;
   }
 
@@ -889,11 +930,11 @@ a:focus-visible {
   }
 
   .brand-name {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .brand-subtitle {
-    font-size: 9px;
+    font-size: 14px;
   }
 
   .header-contact {
@@ -901,7 +942,7 @@ a:focus-visible {
   }
 
   .hero {
-    min-height: 600px;
+    min-height: 540px;
     align-items: end;
   }
 
@@ -910,15 +951,15 @@ a:focus-visible {
   }
 
   .hero-shade {
-    background: linear-gradient(0deg, rgb(56 32 82 / 91%) 0%, rgb(56 32 82 / 63%) 55%, rgb(56 32 82 / 23%) 100%);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--brand-primary) 92%, transparent) 0%, color-mix(in srgb, var(--brand-primary) 70%, transparent) 55%, color-mix(in srgb, var(--brand-primary) 26%, transparent) 100%);
   }
 
   .hero-content {
-    padding-block: 84px 90px;
+    padding-block: 52px 64px;
   }
 
   .hero h1 {
-    font-size: clamp(47px, 13vw, 72px);
+    font-size: clamp(36px, 11vw, 44px);
   }
 
   .hero-supporting {
@@ -937,14 +978,14 @@ a:focus-visible {
   .image-disclaimer {
     right: 20px;
     bottom: 12px;
-    font-size: 9px;
+    font-size: 14px;
   }
 
   .intro-section,
   .impact-layout {
     grid-template-columns: 1fr;
     gap: 30px;
-    padding-block: 76px;
+    padding-block: 48px;
   }
 
   .intro-heading h2,
@@ -953,7 +994,7 @@ a:focus-visible {
   .impact-intro h2,
   .nepal-copy h2,
   .involved-inner h2 {
-    font-size: clamp(34px, 9.8vw, 46px);
+    font-size: clamp(28px, 8vw, 34px);
   }
 
   .intro-copy {
@@ -989,7 +1030,7 @@ a:focus-visible {
   }
 
   .pillar-item:first-child {
-    border-top: 1px solid rgb(250 249 246 / 28%);
+    border-top: 1px solid color-mix(in srgb, var(--background) 28%, transparent);
   }
 
   .pillar-icon {
@@ -1006,7 +1047,7 @@ a:focus-visible {
   }
 
   .academy-section {
-    padding-top: 76px;
+    padding-top: 48px;
   }
 
   .feature-grid,
@@ -1021,7 +1062,7 @@ a:focus-visible {
   }
 
   .heritage-grid {
-    padding-block: 74px 76px;
+    padding-block: 48px;
   }
 
   .heritage-copy {
@@ -1041,7 +1082,7 @@ a:focus-visible {
   }
 
   .nepal-copy {
-    padding: 58px 20px 65px;
+    padding: 48px 20px;
   }
 
   .impact-layout {
