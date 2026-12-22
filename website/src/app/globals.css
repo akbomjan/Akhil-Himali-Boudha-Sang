@@ -808,7 +808,7 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 1380px) {
+@media (max-width: 1200px) {
   .desktop-nav {
     display: none;
   }
