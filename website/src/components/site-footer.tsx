@@ -30,6 +30,14 @@ export function SiteFooter() {
           ))}
         </div>
 
+        <div className="footer-focus">
+          <p className="footer-label">Our focus</p>
+          <a href="#work">Education &amp; child welfare</a>
+          <a href="#heritage">Buddhist heritage &amp; preservation</a>
+          <a href="#work">Healthcare &amp; medical services</a>
+          <a href="#work">Humanitarian &amp; community development</a>
+        </div>
+
         <div className="footer-contact-copy">
           <p className="footer-label">Contact</p>
           <p>For enquiries, partnerships, or ways to contribute, please get in touch with the Association.</p>
