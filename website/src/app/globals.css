@@ -5,6 +5,7 @@
   --foreground: #29252D;
   --brand-primary: #76283D;
   --brand-accent: #C66A32;
+  --brand-flag-yellow: #D4A72C;
   --surface: #F0EDE7;
   --muted: color-mix(in srgb, var(--foreground) 68%, var(--background));
   --line: color-mix(in srgb, var(--foreground) 16%, transparent);
@@ -206,7 +207,8 @@ a:focus-visible {
 }
 
 .nav-link:not(.nav-cta):hover::after,
-.nav-link:not(.nav-cta):focus-visible::after {
+.nav-link:not(.nav-cta):focus-visible::after,
+.nav-link.is-current:not(.nav-cta)::after {
   transform: scaleX(1);
 }
 
@@ -706,6 +708,15 @@ a:focus-visible {
 
 .involved-section .section-kicker {
   color: var(--brand-accent);
+}
+
+.involved-section .button-gold {
+  color: var(--foreground);
+  background: var(--brand-flag-yellow);
+}
+
+.involved-section .button-gold:hover {
+  color: var(--foreground);
 }
 
 .involved-inner h2 {

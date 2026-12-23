@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navigation = [
@@ -16,8 +17,13 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
+function isCurrentPage(href: string, pathname: string) {
+  return href === pathname || (pathname === "/" && href === "/#home");
+}
+
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
   const headerClassName = `site-header${overlay ? " site-header-overlay" : ""}`;
 
   return (
@@ -34,9 +40,10 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
             <Link
-              className={item.cta ? "nav-link nav-cta" : "nav-link"}
+              className={`nav-link${item.cta ? " nav-cta" : ""}${isCurrentPage(item.href, pathname) ? " is-current" : ""}`}
               key={item.href}
               href={item.href}
+              aria-current={isCurrentPage(item.href, pathname) ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -63,9 +70,10 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       >
         {navigation.map((item) => (
           <Link
-            className={item.cta ? "nav-link nav-cta" : "nav-link"}
+            className={`nav-link${item.cta ? " nav-cta" : ""}${isCurrentPage(item.href, pathname) ? " is-current" : ""}`}
             key={item.href}
             href={item.href}
+            aria-current={isCurrentPage(item.href, pathname) ? "page" : undefined}
             onClick={() => setIsMenuOpen(false)}
           >
             {item.label}
