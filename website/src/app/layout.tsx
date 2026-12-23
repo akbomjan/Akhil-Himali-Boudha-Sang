@@ -23,20 +23,20 @@ export const metadata: Metadata = {
   applicationName: "All Nepal Himalayan Buddhist Association",
   openGraph: {
     title: "All Nepal Himalayan Buddhist Association",
-    description: "Compassion Beyond Boundaries. Preserving Heritage. Empowering People. Serving Humanity.",
+    description: "Compassion Beyond Boundaries. Preserving heritage and serving humanity.",
     type: "website",
     locale: "en_US",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4A1729",
+  themeColor: "#C66A32",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${notoSans.variable} ${playfairDisplay.variable} bg-background antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${notoSans.variable} ${playfairDisplay.variable} bg-background antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Analytics />

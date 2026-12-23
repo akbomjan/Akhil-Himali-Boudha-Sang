@@ -1,5 +1,8 @@
 ---
 title: About Us
+organization: All Nepal Himalayan Buddhist Association
+history: >-
+  The Association is rooted in Buddhist values and a belief in service without boundaries. Across Nepal, it promotes Himalayan Buddhist heritage and works in education, child welfare, healthcare, and humanitarian development—serving people with dignity, regardless of religion, caste, ethnicity, or location. Verified historical milestones can be added as records are confirmed.
 vision: >-
   To build a compassionate, educated, healthy and culturally enriched society through Buddhist wisdom, education and humanitarian service.
 mission: >-
@@ -14,4 +17,9 @@ coreObjectives: |-
   5. Support monasteries, schools and educational institutions.
   6. Promote compassion, peace, equality and social harmony.
   7. Build national and international partnerships for sustainable social development.
+leadership: >-
+  Names, roles, and governance details will be added after they have been confirmed by the Association.
+contactEmail: contact@himalayanbuddhist.org
+contactPhone: '+977 01 5928917'
+contactAddress: 'Boudha-6, Nayabast, Kathmandu, Nepal'
 ---
