@@ -188,30 +188,34 @@ a:focus-visible {
 }
 
 .hero {
-  position: relative;
-  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  color: #333333;
+  background: #FFFFFF;
+}
+
+.hero-photo {
+  min-width: 0;
   display: flex;
   align-items: center;
-  overflow: hidden;
-  color: var(--background);
-  background: var(--brand-primary);
+  background: #FFFFFF;
 }
 
 .hero-image {
-  object-fit: cover;
-  object-position: center 48%;
-}
-
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brand-primary) 90%, transparent) 0%, color-mix(in srgb, var(--brand-primary) 68%, transparent) 42%, color-mix(in srgb, var(--brand-primary) 18%, transparent) 100%);
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  padding-block: 72px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(56px, 7vw, 96px) clamp(28px, 6vw, 88px);
+  background: #FFFFFF;
 }
 
 .section-kicker {
@@ -225,12 +229,13 @@ a:focus-visible {
 }
 
 .hero .section-kicker {
-  color: var(--brand-accent);
+  color: #7A2338;
 }
 
 .hero h1 {
   max-width: 780px;
   margin: 0;
+  color: #7A2338;
   font-size: clamp(56px, 6vw, 68px);
   font-weight: 500;
   letter-spacing: -0.045em;
@@ -240,7 +245,7 @@ a:focus-visible {
 .hero-supporting {
   max-width: 530px;
   margin: 26px 0 0;
-  color: var(--background);
+  color: #333333;
   font-size: clamp(16px, 2vw, 19px);
   line-height: 1.55;
 }
@@ -281,19 +286,8 @@ a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  color: var(--background);
+  color: #333333;
   font-size: 15px;
-}
-
-.image-disclaimer {
-  position: absolute;
-  z-index: 1;
-  right: 24px;
-  bottom: 15px;
-  margin: 0;
-  color: var(--background);
-  font-size: 14px;
-  letter-spacing: 0.03em;
 }
 
 .intro-section {
@@ -948,20 +942,11 @@ a:focus-visible {
   }
 
   .hero {
-    min-height: 540px;
-    align-items: end;
-  }
-
-  .hero-image {
-    object-position: 60% center;
-  }
-
-  .hero-shade {
-    background: linear-gradient(0deg, color-mix(in srgb, var(--brand-primary) 92%, transparent) 0%, color-mix(in srgb, var(--brand-primary) 70%, transparent) 55%, color-mix(in srgb, var(--brand-primary) 26%, transparent) 100%);
+    grid-template-columns: 1fr;
   }
 
   .hero-content {
-    padding-block: 52px 64px;
+    padding: 52px 24px 64px;
   }
 
   .hero h1 {
@@ -979,12 +964,6 @@ a:focus-visible {
     flex-direction: column;
     gap: 19px;
     margin-top: 30px;
-  }
-
-  .image-disclaimer {
-    right: 20px;
-    bottom: 12px;
-    font-size: 14px;
   }
 
   .intro-section,
@@ -1265,7 +1244,7 @@ a:focus-visible {
 }
 
 .hero {
-  min-height: 590px;
+  min-height: 0;
 }
 
 .hero h1 {
@@ -1273,7 +1252,10 @@ a:focus-visible {
   line-height: 1.08;
 }
 
-.hero .section-kicker,
+.hero .section-kicker {
+  color: #7A2338;
+}
+
 .involved-section .section-kicker {
   color: #E5B83E;
 }
@@ -1569,4 +1551,10 @@ a:focus-visible {
 
 .site-footer .footer-bottom {
   border-top-color: color-mix(in srgb, #D5B16B 55%, transparent);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
 }

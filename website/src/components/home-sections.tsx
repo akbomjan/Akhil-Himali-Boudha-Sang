@@ -41,16 +41,7 @@ function SectionKicker({ children }: { children: React.ReactNode }) {
 export function HeroSection() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
-      <Image
-        className="hero-image"
-        src="/images/himalayan-valley-placeholder.png"
-        alt="Illustrative Himalayan valley and monastery landscape; a replaceable placeholder, not an Association location."
-        fill
-        priority
-        sizes="100vw"
-      />
-      <div className="hero-shade" />
-      <div className="page-shell hero-content">
+      <div className="hero-content">
         <SectionKicker>ALL NEPAL HIMALAYAN BUDDHIST ASSOCIATION</SectionKicker>
         <h1 id="hero-title" className="font-serif text-balance">Compassion<br />Beyond Boundaries.</h1>
         <p className="hero-supporting">Preserving Heritage. Empowering People. Serving Humanity.</p>
@@ -59,7 +50,17 @@ export function HeroSection() {
           <a className="hero-text-link" href="#work">Explore our focus areas <ArrowDown size={15} aria-hidden="true" /></a>
         </div>
       </div>
-      <p className="image-disclaimer">Illustrative placeholder photography</p>
+      <div className="hero-photo">
+        <Image
+          className="hero-image"
+          src="/images/monastery-novices-courtyard.png"
+          alt="Five novice monks in maroon and saffron robes reading together in a monastery courtyard, with prayer flags and snow-covered Himalayan mountains behind them."
+          width={1248}
+          height={832}
+          priority
+          sizes="(max-width: 800px) 100vw, 52vw"
+        />
+      </div>
     </section>
   );
 }
