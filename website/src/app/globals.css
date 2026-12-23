@@ -1495,11 +1495,11 @@ a:focus-visible {
 
 .site-header,
 .site-header .mobile-nav {
-  background-color: #C66A32;
+  background-color: #7A2338;
 }
 
 .site-header {
-  border-bottom-color: color-mix(in srgb, #D5B16B 45%, transparent);
+  border-bottom: 1px solid #E0A030;
 }
 
 .site-header .brand-name,
@@ -1512,7 +1512,7 @@ a:focus-visible {
 }
 
 .site-header .desktop-nav a::after {
-  background-color: #E5B83E;
+  background-color: #E0A030;
 }
 
 .site-header .desktop-nav a:hover,
@@ -1520,15 +1520,61 @@ a:focus-visible {
 .site-header .header-contact:hover,
 .site-header .mobile-nav a:hover,
 .site-header .mobile-nav a:focus-visible {
-  color: #E5B83E;
+  color: #E0A030;
+}
+
+.site-header .desktop-nav a[href="#involved"] {
+  padding: 10px 12px;
+  border-radius: 2px;
+  color: #222222;
+  background: #E0A030;
+  font-weight: 700;
+}
+
+.site-header .desktop-nav a[href="#involved"]::after {
+  display: none;
+}
+
+.site-header .desktop-nav a[href="#involved"]:hover,
+.site-header .desktop-nav a[href="#involved"]:focus-visible {
+  color: #222222;
+  background: #E0A030;
+}
+
+.site-header .desktop-nav a[href="#involved"]:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
 .site-header .mobile-nav a {
-  border-bottom-color: color-mix(in srgb, #D5B16B 50%, transparent);
+  border-bottom-color: color-mix(in srgb, #E0A030 50%, transparent);
+}
+
+.site-header .mobile-nav a[href="#involved"] {
+  width: fit-content;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 2px;
+  color: #222222;
+  background: #E0A030;
+  font-weight: 700;
+}
+
+.site-header .mobile-nav a[href="#involved"]:hover,
+.site-header .mobile-nav a[href="#involved"]:focus-visible {
+  color: #222222;
+  background: #E0A030;
+}
+
+.site-header .mobile-nav a[href="#involved"]:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
 .site-footer {
-  background-color: #C66A32;
+  border-top: 1px solid #E0A030;
+  background-color: #7A2338;
 }
 
 .site-footer .footer-label,
@@ -1546,11 +1592,33 @@ a:focus-visible {
 .site-footer .footer-navigation a:hover,
 .site-footer .footer-navigation a:focus-visible,
 .site-footer .footer-contact-link {
-  color: #E5B83E;
+  color: #E0A030;
 }
 
 .site-footer .footer-bottom {
-  border-top-color: color-mix(in srgb, #D5B16B 55%, transparent);
+  border-top-color: color-mix(in srgb, #E0A030 55%, transparent);
+}
+
+main > section[class] {
+  background-color: #FFFFFF;
+}
+
+main > .involved-section {
+  color: #222222;
+  background-color: #FFFFFF;
+}
+
+main > .involved-section .section-kicker {
+  color: #7A2338;
+}
+
+main > .involved-section h2 {
+  color: #7A2338;
+}
+
+main > .involved-section .involved-inner > div > p:last-child {
+  color: #333333;
+  opacity: 1;
 }
 
 @media (max-width: 800px) {
