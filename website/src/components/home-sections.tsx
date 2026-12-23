@@ -9,6 +9,8 @@ import {
   HeartPulse,
   Landmark,
 } from "lucide-react";
+import { Content } from "v0-cms/react";
+import { getAboutContent } from "@/lib/about";
 import { getPublishedNews } from "@/lib/news";
 
 const pillars = [
@@ -65,7 +67,9 @@ export function HeroSection() {
   );
 }
 
-export function IntroductionSection() {
+export async function IntroductionSection() {
+  const about = await getAboutContent();
+
   return (
     <section className="intro-section page-shell" id="about">
       <div className="intro-heading">
@@ -76,6 +80,26 @@ export function IntroductionSection() {
         <p className="intro-lead">All Nepal Himalayan Buddhist Association is rooted in Buddhist values and a belief in service without boundaries.</p>
         <p>Across Nepal, the Association promotes Himalayan Buddhist heritage while working for education, child welfare, healthcare, and humanitarian development—serving people with dignity, regardless of religion, caste, ethnicity, or location.</p>
         <a className="text-link" href="#work">The work we stand for <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </div>
+      <div className="about-details">
+        <div className="about-values-grid">
+          <article className="about-value-card">
+            <h3 className="font-serif">Vision</h3>
+            <p>{about.vision}</p>
+          </article>
+          <article className="about-value-card">
+            <h3 className="font-serif">Mission</h3>
+            <p>{about.mission}</p>
+          </article>
+        </div>
+        <section className="about-guiding-principle" aria-labelledby="guiding-principle-title">
+          <h3 id="guiding-principle-title" className="font-serif">Guiding Principle</h3>
+          <p>{about.guidingPrinciple}</p>
+        </section>
+        <section className="about-objectives" aria-labelledby="core-objectives-title">
+          <h3 id="core-objectives-title" className="font-serif">Core Objectives</h3>
+          <Content markdown={about.coreObjectives} className="about-objectives-content" />
+        </section>
       </div>
     </section>
   );
