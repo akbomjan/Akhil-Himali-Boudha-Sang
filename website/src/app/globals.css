@@ -6,6 +6,7 @@
   --brand-primary: #76283D;
   --brand-accent: #C66A32;
   --brand-flag-yellow: #D4A72C;
+  --text-on-accent: #FFFFFF;
   --surface: #F0EDE7;
   --muted: color-mix(in srgb, var(--foreground) 68%, var(--background));
   --line: color-mix(in srgb, var(--foreground) 16%, transparent);
@@ -188,13 +189,17 @@ a:focus-visible {
   transition: color 160ms ease, background-color 160ms ease;
 }
 
+.nav-link:not(.nav-cta) {
+  color: var(--text-on-accent);
+}
+
 .nav-link:not(.nav-cta)::after {
   position: absolute;
   right: 0;
   bottom: 3px;
   left: 0;
   height: 1px;
-  background: var(--brand-primary);
+  background: var(--brand-flag-yellow);
   content: "";
   transform: scaleX(0);
   transform-origin: left;
@@ -203,7 +208,7 @@ a:focus-visible {
 
 .nav-link:not(.nav-cta):hover,
 .nav-link:not(.nav-cta):focus-visible {
-  color: var(--brand-primary);
+  color: var(--text-on-accent);
 }
 
 .nav-link:not(.nav-cta):hover::after,
@@ -717,6 +722,7 @@ a:focus-visible {
 
 .involved-section .button-gold:hover {
   color: var(--foreground);
+  background: var(--brand-flag-yellow);
 }
 
 .involved-inner h2 {
@@ -734,7 +740,7 @@ a:focus-visible {
 
 .site-footer {
   padding-top: 54px;
-  color: var(--foreground);
+  color: var(--text-on-accent);
   background: var(--brand-accent);
   border-top: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
 }
@@ -747,7 +753,16 @@ a:focus-visible {
 }
 
 .brand-light {
-  color: var(--foreground);
+  color: var(--text-on-accent);
+}
+
+.site-footer .brand-mark,
+.site-footer .brand-subtitle {
+  color: var(--text-on-accent);
+}
+
+.site-footer .brand-mark {
+  border-color: color-mix(in srgb, var(--text-on-accent) 50%, transparent);
 }
 
 .footer-slogan {
@@ -757,13 +772,13 @@ a:focus-visible {
 
 .footer-nepali {
   margin: 0;
-  color: color-mix(in srgb, var(--foreground) 82%, var(--brand-primary));
+  color: var(--text-on-accent);
   font-size: 14px;
 }
 
 .footer-label {
   margin: 0 0 16px;
-  color: var(--foreground);
+  color: var(--text-on-accent);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -784,7 +799,7 @@ a:focus-visible {
 .footer-contact-copy > a,
 .footer-contact-copy address,
 .footer-contact-copy .footer-organization {
-  color: var(--foreground);
+  color: var(--text-on-accent);
   font-size: 14px;
   line-height: 1.65;
 }
@@ -792,12 +807,12 @@ a:focus-visible {
 .footer-navigation a:hover,
 .footer-focus a:hover,
 .footer-contact-copy > a:hover {
-  color: var(--background);
+  color: var(--text-on-accent);
 }
 
 .footer-contact-copy .footer-organization {
   margin: 0;
-  color: var(--foreground);
+  color: var(--text-on-accent);
   font-weight: 650;
 }
 
@@ -810,7 +825,7 @@ a:focus-visible {
   align-items: center;
   gap: 8px;
   margin-top: 5px;
-  color: var(--foreground) !important;
+  color: var(--text-on-accent) !important;
   font-weight: 650;
 }
 
@@ -821,7 +836,7 @@ a:focus-visible {
   justify-content: space-between;
   gap: 20px;
   border-top: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent);
-  color: var(--foreground);
+  color: var(--text-on-accent);
   font-size: 14px;
 }
 
@@ -1098,8 +1113,8 @@ a:focus-visible {
     display: grid;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid color-mix(in srgb, var(--foreground) 46%, transparent);
-    color: var(--foreground);
+    border: 1px solid color-mix(in srgb, var(--text-on-accent) 46%, transparent);
+    color: var(--text-on-accent);
     background: transparent;
     cursor: pointer;
   }
