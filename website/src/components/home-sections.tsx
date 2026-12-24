@@ -243,12 +243,17 @@ export function GetInvolvedSection() {
   return (
     <section className="involved-section" id="involved" aria-labelledby="involved-title">
       <div className="page-shell involved-inner">
-        <div>
-          <SectionKicker>GET INVOLVED</SectionKicker>
-          <h2 id="involved-title" className="font-serif text-balance">Compassion grows when we act together.</h2>
-          <p>Explore ways to connect with the Association, contribute your skills, or begin a conversation about partnership.</p>
+        <div className="involved-copy">
+          <h2 id="involved-title" className="font-serif text-balance">Be Part of a Meaningful Journey</h2>
+          <p>Every meaningful change begins with compassion and a shared commitment to humanity.</p>
+          <p>The All Nepal Himalayan Buddhist Association welcomes individuals, organizations, well-wishers and partners who share our commitment to preserving Buddhist heritage, supporting education and child welfare, expanding access to healthcare, and serving communities across Nepal.</p>
+          <p>Whether through collaboration, knowledge, resources or support, your involvement can help us extend our work and create opportunities for those who need them most.</p>
         </div>
-        <Link className="button button-gold" href="/contact">Contact the Association <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <aside className="involved-contact" aria-labelledby="involved-contact-title">
+          <h3 id="involved-contact-title">Interested in connecting with us?</h3>
+          <p>We are always open to meaningful conversations, new partnerships and opportunities to work together.</p>
+          <p className="involved-email"><strong>Email:</strong> <a href="mailto:contact@himalayanbuddhist.org">contact@himalayanbuddhist.org</a></p>
+        </aside>
       </div>
     </section>
   );
