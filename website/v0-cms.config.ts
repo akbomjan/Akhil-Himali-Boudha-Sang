@@ -25,5 +25,21 @@ export default defineConfig({
         contactAddress: z.string().min(1),
       }),
     }),
+    boardMembers: defineCollection({
+      label: "Board Members",
+      body: false,
+      titleField: "name",
+      sortBy: "sortOrder",
+      sortOrder: "asc",
+      layout: ["name", "designation", "group", "sortOrder", "active", "portrait"],
+      schema: z.object({
+        name: z.string().default(""),
+        designation: z.string().min(1),
+        group: z.enum(["executive", "general"]),
+        sortOrder: z.number().int().min(1),
+        active: z.boolean().default(true),
+        portrait: fields.image().optional(),
+      }),
+    }),
   },
 });
