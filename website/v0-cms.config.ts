@@ -25,6 +25,19 @@ export default defineConfig({
         contactAddress: z.string().min(1),
       }),
     }),
+    academy: defineCollection({
+      label: "Buddha Academy",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: z.string().min(1),
+        subtitle: z.string().min(1),
+        descriptionOne: fields.textarea(),
+        descriptionTwo: fields.textarea(),
+        descriptionThree: fields.textarea(),
+        futureWebsite: fields.url(),
+      }),
+    }),
     boardMembers: defineCollection({
       label: "Our Committee",
       body: false,
