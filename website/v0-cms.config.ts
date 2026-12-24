@@ -26,7 +26,7 @@ export default defineConfig({
       }),
     }),
     boardMembers: defineCollection({
-      label: "Board Members",
+      label: "Our Committee",
       body: false,
       titleField: "name",
       sortBy: "sortOrder",
