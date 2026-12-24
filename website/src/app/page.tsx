@@ -1,9 +1,10 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
-  AcademyHeritageSection,
+  AcademySection,
   GetInvolvedSection,
   HeroSection,
+  HeritageSection,
   ImpactSection,
   IntroductionSection,
   NepalSection,
@@ -15,13 +16,14 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <SiteHeader />
+      <SiteHeader overlay />
       <main id="main-content">
         <HeroSection />
         <IntroductionSection />
         <WorkSection />
-        <AcademyHeritageSection />
+        <HeritageSection />
         <NepalSection />
+        <AcademySection />
         <ImpactSection />
         <NewsSection />
         <GetInvolvedSection />
