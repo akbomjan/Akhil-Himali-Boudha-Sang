@@ -1251,7 +1251,7 @@ a:focus-visible {
 .board-member-portrait {
   position: relative;
   width: 100%;
-  aspect-ratio: 7 / 9;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: var(--surface);
 }

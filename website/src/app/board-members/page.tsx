@@ -4,9 +4,9 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Our Board Members",
+  title: "Our Committee",
   description:
-    "Meet the board members guiding the All Nepal Himalayan Buddhist Association's work preserving Buddhist heritage and serving communities across Nepal.",
+    "Meet the committee guiding the All Nepal Himalayan Buddhist Association's work preserving Buddhist heritage and serving communities across Nepal.",
 };
 
 export default function BoardMembersPage() {
