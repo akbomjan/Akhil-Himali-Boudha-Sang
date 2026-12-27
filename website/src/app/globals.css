@@ -1737,59 +1737,50 @@ a:focus-visible {
 }
 
 .heritage-hero {
-  position: relative;
-  display: flex;
-  min-height: clamp(360px, 36vw, 510px);
-  align-items: center;
   overflow: hidden;
-  isolation: isolate;
   background: var(--background);
 }
 
-.heritage-hero-media {
-  position: absolute;
-  z-index: -2;
-  inset: 0 0 0 22%;
-}
-
-.heritage-hero-media img {
-  object-fit: cover;
-  object-position: center 56%;
-}
-
-.heritage-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, var(--background) 0%, var(--background) 32%, color-mix(in srgb, var(--background) 88%, transparent) 48%, color-mix(in srgb, var(--background) 58%, transparent) 62%, transparent 78%);
-  content: "";
-}
-
 .heritage-hero-copy {
-  padding-block: clamp(44px, 6vw, 84px);
+  padding-block: clamp(28px, 3.2vw, 44px) clamp(20px, 2.4vw, 32px);
 }
 
 .heritage-hero-copy .section-kicker {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .heritage-hero h1 {
-  max-width: 760px;
+  max-width: 900px;
   margin: 0;
   color: var(--brand-primary);
-  font-size: clamp(46px, 6vw, 76px);
+  font-size: clamp(44px, 5.4vw, 72px);
   line-height: 1.06;
 }
 
 .heritage-hero-subtitle {
-  max-width: 760px;
-  margin: 14px 0 0;
+  max-width: 860px;
+  margin: 8px 0 0;
   color: var(--foreground);
-  font-size: clamp(20px, 2.2vw, 30px);
+  font-size: clamp(19px, 2vw, 27px);
   font-style: italic;
   font-weight: 600;
   line-height: 1.4;
   text-wrap: balance;
+}
+
+.heritage-hero-media {
+  position: relative;
+  width: min(100%, 2200px);
+  max-height: 900px;
+  aspect-ratio: 1672 / 941;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.heritage-hero-media img {
+  object-fit: cover;
+  object-position: center 60%;
 }
 
 .heritage-article-column {
@@ -1894,32 +1885,26 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .heritage-hero {
-    min-height: 450px;
-    align-items: flex-end;
-    padding-top: 210px;
-  }
-
-  .heritage-hero-media {
-    inset: 0 0 auto;
-    height: 270px;
-  }
-
-  .heritage-hero::after {
-    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--background) 40%, transparent) 55%, var(--background) 100%);
-  }
-
   .heritage-hero-copy {
-    padding-block: 18px 38px;
+    padding-block: 26px 20px;
   }
 
   .heritage-hero h1 {
-    font-size: clamp(40px, 10vw, 56px);
+    font-size: clamp(38px, 10vw, 52px);
   }
 
   .heritage-hero-subtitle {
-    margin-top: 10px;
-    font-size: clamp(18px, 5vw, 24px);
+    margin-top: 7px;
+    font-size: clamp(17px, 4.7vw, 22px);
+  }
+
+  .heritage-hero-media {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .heritage-hero-media img {
+    object-position: 60% 52%;
   }
 
   .heritage-article-column {

@@ -34,6 +34,11 @@ export async function BuddhistHeritagePageContent() {
   return (
     <main id="main-content" className="heritage-page">
       <section className="heritage-hero" aria-labelledby="heritage-page-title">
+        <div className="page-shell heritage-hero-copy">
+          <p className="section-kicker font-mono">BUDDHIST HERITAGE</p>
+          <h1 id="heritage-page-title" className="font-serif text-balance">{heritage.title}</h1>
+          <p className="heritage-hero-subtitle font-serif">{heritage.subtitle}</p>
+        </div>
         <div className="heritage-hero-media">
           <Image
             src={heritage.heroImage}
@@ -42,11 +47,6 @@ export async function BuddhistHeritagePageContent() {
             priority
             sizes="100vw"
           />
-        </div>
-        <div className="page-shell heritage-hero-copy">
-          <p className="section-kicker font-mono">BUDDHIST HERITAGE</p>
-          <h1 id="heritage-page-title" className="font-serif text-balance">{heritage.title}</h1>
-          <p className="heritage-hero-subtitle font-serif">{heritage.subtitle}</p>
         </div>
       </section>
 
