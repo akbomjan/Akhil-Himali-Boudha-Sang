@@ -125,60 +125,65 @@ a:focus-visible {
 }
 
 .header-inner {
-  min-height: 88px;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  padding-block: 12px;
 }
 
 .brand {
   display: inline-flex;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
   align-items: center;
-  gap: 11px;
+  gap: 13px;
+  min-width: 0;
   color: var(--text-on-accent);
 }
 
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  display: grid;
+.brand-logo {
+  width: 58px;
+  height: 58px;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--foreground) 50%, transparent);
-  color: var(--foreground);
-  font-size: 22px;
-  line-height: 1;
+  object-fit: contain;
 }
 
 .brand-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.brand-tibetan {
+  display: block;
+  width: auto;
+  height: 15px;
+  margin-bottom: 6px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-name-ne {
+  color: var(--text-on-accent);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.005em;
   line-height: 1.25;
+  white-space: nowrap;
 }
 
-.brand-name {
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.015em;
-}
-
-.brand-subtitle {
+.brand-name-en {
   margin-top: 4px;
-  color: color-mix(in srgb, var(--foreground) 82%, var(--brand-primary));
-  font-size: 14px;
-  letter-spacing: 0.14em;
+  color: var(--text-on-accent);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.085em;
+  line-height: 1.35;
   text-transform: uppercase;
-}
-
-.site-header .brand-mark {
-  border-color: color-mix(in srgb, var(--text-on-accent) 50%, transparent);
-  color: var(--text-on-accent);
-}
-
-.site-header .brand-subtitle {
-  color: var(--text-on-accent);
+  white-space: nowrap;
 }
 
 .desktop-nav {
@@ -242,26 +247,34 @@ a:focus-visible {
   background: var(--brand-primary);
 }
 
-@media (min-width: 1101px) and (max-width: 1400px) {
+@media (min-width: 1270px) and (max-width: 1400px) {
   .header-inner {
     gap: 16px;
+    padding-block: 9px;
   }
 
   .brand {
-    gap: 8px;
+    gap: 10px;
   }
 
-  .brand-mark {
-    width: 38px;
-    height: 38px;
+  .brand-logo {
+    width: 48px;
+    height: 48px;
   }
 
-  .brand-name {
-    font-size: 13px;
+  .brand-tibetan {
+    height: 12px;
+    margin-bottom: 4px;
   }
 
-  .brand-subtitle {
-    font-size: 12px;
+  .brand-name-ne {
+    font-size: 17px;
+  }
+
+  .brand-name-en {
+    margin-top: 3px;
+    font-size: 9.5px;
+    letter-spacing: 0.065em;
   }
 
   .desktop-nav {
@@ -816,7 +829,7 @@ a:focus-visible {
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(230px, 1.2fr) minmax(130px, 0.7fr) minmax(180px, 0.9fr) minmax(220px, 1.1fr);
+  grid-template-columns: minmax(300px, 1.5fr) minmax(120px, 0.62fr) minmax(170px, 0.85fr) minmax(210px, 1.02fr);
   gap: 36px;
   padding-bottom: 44px;
 }
@@ -825,23 +838,30 @@ a:focus-visible {
   color: var(--text-on-accent);
 }
 
-.site-footer .brand-mark,
-.site-footer .brand-subtitle {
-  color: var(--text-on-accent);
+.site-footer .brand {
+  gap: 14px;
 }
 
-.site-footer .brand-mark {
-  border-color: color-mix(in srgb, var(--text-on-accent) 50%, transparent);
+.site-footer .brand-logo {
+  width: 64px;
+  height: 64px;
+}
+
+.site-footer .brand-tibetan {
+  height: 16px;
+  margin-bottom: 7px;
+}
+
+.site-footer .brand-name-ne {
+  font-size: 22px;
+}
+
+.site-footer .brand-name-en {
+  font-size: 11px;
 }
 
 .footer-slogan {
-  margin: 24px 0 4px;
-  font-size: 14px;
-}
-
-.footer-nepali {
-  margin: 0;
-  color: var(--text-on-accent);
+  margin: 22px 0 0;
   font-size: 14px;
 }
 
@@ -2080,10 +2100,7 @@ a.contact-info-item:focus-visible {
   line-height: 1.45;
 }
 
-@media (max-width: 1100px) {
-  .board-member-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+@media (max-width: 1269px) {
   .desktop-nav {
     display: none;
   }
@@ -2120,6 +2137,39 @@ a.contact-info-item:focus-visible {
     margin-top: 10px;
     padding-inline: 14px;
     border: 0;
+  }
+}
+
+@media (max-width: 1220px) {
+  .site-footer .brand {
+    gap: 12px;
+  }
+
+  .site-footer .brand-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .site-footer .brand-tibetan {
+    height: 13px;
+    margin-bottom: 5px;
+  }
+
+  .site-footer .brand-name-ne {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .site-footer .brand-name-en {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1100px) {
+  .board-member-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -2164,6 +2214,7 @@ a.contact-info-item:focus-visible {
     gap: 32px 24px;
   }
 
+  .footer-identity,
   .footer-contact-copy {
     grid-column: 1 / -1;
   }
@@ -2215,21 +2266,55 @@ a.contact-info-item:focus-visible {
   }
 
   .header-inner {
-    min-height: 72px;
-    gap: 14px;
+    gap: 12px;
+    padding-block: 10px;
   }
 
-  .brand-mark {
-    width: 38px;
-    height: 38px;
+  .brand {
+    gap: 9px;
   }
 
-  .brand-name {
-    font-size: 14px;
+  .brand-logo {
+    width: 44px;
+    height: 44px;
   }
 
-  .brand-subtitle {
-    font-size: 14px;
+  .brand-tibetan {
+    height: 11px;
+    margin-bottom: 4px;
+  }
+
+  .brand-name-ne {
+    font-size: 17px;
+  }
+
+  .brand-name-en {
+    margin-top: 2px;
+    font-size: 9px;
+    letter-spacing: 0.055em;
+    white-space: normal;
+  }
+
+  .site-footer .brand {
+    gap: 12px;
+  }
+
+  .site-footer .brand-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .site-footer .brand-tibetan {
+    height: 14px;
+    margin-bottom: 5px;
+  }
+
+  .site-footer .brand-name-ne {
+    font-size: 20px;
+  }
+
+  .site-footer .brand-name-en {
+    font-size: 10px;
   }
 
   .mobile-nav:not([hidden]) {
@@ -2836,5 +2921,34 @@ a.contact-info-item:focus-visible {
 
   .contact-info-value {
     font-size: 15px;
+  }
+
+  .header-inner {
+    padding-block: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-tibetan {
+    height: 10px;
+    margin-bottom: 3px;
+  }
+
+  .brand-name-ne {
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .brand-name-en {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+    white-space: normal;
   }
 }
