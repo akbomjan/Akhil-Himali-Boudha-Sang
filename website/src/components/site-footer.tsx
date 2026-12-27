@@ -37,7 +37,7 @@ export async function SiteFooter() {
         <div className="footer-focus">
           <p className="footer-label">Our focus</p>
           <Link href="/#work">Education &amp; child welfare</Link>
-          <Link href="/#heritage">Buddhist heritage &amp; preservation</Link>
+          <Link href="/buddhist-heritage">Buddhist heritage &amp; preservation</Link>
           <Link href="/#work">Healthcare &amp; medical services</Link>
           <Link href="/#work">Humanitarian &amp; community development</Link>
         </div>

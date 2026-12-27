@@ -121,11 +121,11 @@ export function HeritageSection() {
           />
         </div>
         <div className="feature-copy">
-          <SectionKicker>HIMALAYAN BUDDHIST HERITAGE</SectionKicker>
-          <h2 id="heritage-title" className="font-serif text-balance">Living heritage, carried forward with care.</h2>
-          <p className="feature-lead">Preserving heritage means keeping its meaning alive for the generations to come.</p>
-          <p>The Association supports the preservation of Buddhist philosophy, cultural traditions, and sacred heritage. Specific monasteries, places, and programmes will be featured once their details are confirmed.</p>
-          <Link className="text-link" href="/about">Explore our heritage commitment <ArrowRight size={16} aria-hidden="true" /></Link>
+          <SectionKicker>OUR HERITAGE</SectionKicker>
+          <h2 id="heritage-title" className="font-serif text-balance">Buddhist Heritage</h2>
+          <p className="feature-lead">Preserving Our Heritage, Inspiring Future Generations.</p>
+          <p>Rooted in the timeless teachings of Lord Buddha, the Association is committed to preserving and promoting Buddhist philosophy, Himalayan Buddhist culture, traditions and spiritual heritage. Through awareness, education and cultural preservation, we seek to pass this valuable legacy on to future generations.</p>
+          <Link className="text-link" href="/buddhist-heritage">Explore Buddhist Heritage <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

@@ -11,7 +11,7 @@ const navigation = [
   { label: "Our Committee", href: "/board-members" },
   { label: "Our Work", href: "/#work" },
   { label: "Buddha Academy", href: "/#academy" },
-  { label: "Buddhist Heritage", href: "/#heritage" },
+  { label: "Buddhist Heritage", href: "/buddhist-heritage" },
   { label: "Our Impact", href: "/#impact" },
   { label: "News & Activities", href: "/#news" },
   { label: "Get Involved", href: "/#involved", cta: true },
