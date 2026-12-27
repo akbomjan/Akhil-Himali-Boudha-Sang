@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -30,11 +31,29 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   return (
     <header className={headerClassName}>
       <div className="header-inner page-shell">
-        <Link className="brand" href="/" aria-label="All Nepal Himalayan Buddhist Association home">
-          <span className="brand-mark" aria-hidden="true">अ</span>
+        <Link
+          className="brand"
+          href="/"
+          aria-label="अखिल नेपाल हिमाली बौद्ध संघ — All Nepal Himalayan Buddhist Association home"
+        >
+          <Image
+            className="brand-logo"
+            src="/images/dharma-wheel-logo.png"
+            alt=""
+            width={58}
+            height={58}
+          />
           <span className="brand-copy">
-            <span className="brand-name">All Nepal Himalayan</span>
-            <span className="brand-subtitle">Buddhist Association</span>
+            <Image
+              className="brand-tibetan"
+              src="/images/tibetan-name-line.png"
+              alt="Tibetan name of the All Nepal Himalayan Buddhist Association, as printed on the Association's identity card"
+              width={2214}
+              height={163}
+              sizes="240px"
+            />
+            <span className="brand-name-ne" lang="ne">अखिल नेपाल हिमाली बौद्ध संघ</span>
+            <span className="brand-name-en">ALL NEPAL HIMALAYAN BUDDHIST ASSOCIATION</span>
           </span>
         </Link>
 

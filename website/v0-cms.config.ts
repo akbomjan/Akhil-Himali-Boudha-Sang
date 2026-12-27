@@ -47,6 +47,7 @@ export default defineConfig({
         subtitle: z.string().min(1),
         heroImage: fields.image(),
         heroImageAlt: z.string().min(1),
+        heroImageCaption: z.string().min(1),
         livingHeading: z.string().min(1),
         livingBody: fields.markdown(),
         preservingHeading: z.string().min(1),

@@ -45,8 +45,8 @@ export function HeroSection() {
       <div className="hero-media">
         <Image
           className="hero-image"
-          src="/images/hero-monastery.png"
-          alt="Traditional Himalayan Buddhist monastery above a forested valley and distant snow-capped peaks."
+          src="/images/hero-himalayan-village.png"
+          alt="A traditional Himalayan Buddhist monastery with gilded roofs surrounded by stone village houses, terraced green hillsides and distant snow-capped peaks."
           fill
           priority
           sizes="100vw"

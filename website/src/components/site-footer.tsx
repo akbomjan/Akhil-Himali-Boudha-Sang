@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getAboutContent } from "@/lib/about";
 
@@ -16,15 +17,32 @@ export async function SiteFooter() {
     <footer className="site-footer">
       <div className="page-shell footer-main">
         <div className="footer-identity">
-          <Link className="brand brand-light" href="/" aria-label={`${about.organization} home`}>
-            <span className="brand-mark" aria-hidden="true">अ</span>
+          <Link
+            className="brand brand-light"
+            href="/"
+            aria-label={`अखिल नेपाल हिमाली बौद्ध संघ — ${about.organization} home`}
+          >
+            <Image
+              className="brand-logo"
+              src="/images/dharma-wheel-logo.png"
+              alt=""
+              width={64}
+              height={64}
+            />
             <span className="brand-copy">
-              <span className="brand-name">All Nepal Himalayan</span>
-              <span className="brand-subtitle">Buddhist Association</span>
+              <Image
+                className="brand-tibetan"
+                src="/images/tibetan-name-line.png"
+                alt="Tibetan name of the All Nepal Himalayan Buddhist Association, as printed on the Association's identity card"
+                width={2214}
+                height={163}
+                sizes="260px"
+              />
+              <span className="brand-name-ne" lang="ne">अखिल नेपाल हिमाली बौद्ध संघ</span>
+              <span className="brand-name-en">ALL NEPAL HIMALAYAN BUDDHIST ASSOCIATION</span>
             </span>
           </Link>
           <p className="footer-slogan">Compassion Beyond Boundaries.</p>
-          <p className="footer-nepali" lang="ne">अखिल नेपाल हिमाली बौद्ध संघ</p>
         </div>
 
         <nav className="footer-navigation" aria-label="Footer navigation">
