@@ -68,14 +68,43 @@ export const contactFormSchema = z.object({
 
 export type ContactFormPayload = z.infer<typeof contactFormSchema>;
 
+export type ContactDeliveryMethod = "email" | "handoff";
+
 export type ContactApiResponse =
-  | { ok: true; message: string }
+  | { ok: true; delivery: ContactDeliveryMethod; message: string }
   | {
       ok: false;
       code: string;
       message: string;
       fieldErrors?: ContactFieldErrors;
     };
+
+export function getContactSubjectLabel(subject: ContactSubject) {
+  return CONTACT_SUBJECTS.find((option) => option.value === subject)?.label ?? subject;
+}
+
+export function buildContactEmail(data: ContactFormPayload) {
+  const subjectLabel = getContactSubjectLabel(data.subject);
+  const subject = `Website enquiry: ${subjectLabel}`;
+  const text = [
+    "New message from the website contact form.",
+    "",
+    `Name: ${data.fullName}`,
+    `Email: ${data.email}`,
+    `Country: ${data.country.toUpperCase()}`,
+    `Phone: ${data.phone || "Not provided"}`,
+    `Subject: ${subjectLabel}`,
+    "",
+    "Message:",
+    data.message,
+  ].join("\n");
+
+  return { subject, subjectLabel, text };
+}
+
+export function buildContactMailtoHref(recipient: string, subject: string, body: string) {
+  return `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export function collectContactFieldErrors(
   issues: ReadonlyArray<{ path: ReadonlyArray<PropertyKey>; message: string }>,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import {
-  CONTACT_SUBJECTS,
+  buildContactEmail,
   collectContactFieldErrors,
   contactFormSchema,
   type ContactApiResponse,
@@ -95,20 +95,7 @@ function escapeHtml(value: string) {
 }
 
 function buildEmail(data: ContactFormPayload) {
-  const subjectLabel =
-    CONTACT_SUBJECTS.find((subject) => subject.value === data.subject)?.label ?? data.subject;
-  const lines = [
-    "New message from the website contact form.",
-    "",
-    `Name: ${data.fullName}`,
-    `Email: ${data.email}`,
-    `Country: ${data.country.toUpperCase()}`,
-    `Phone: ${data.phone || "Not provided"}`,
-    `Subject: ${subjectLabel}`,
-    "",
-    "Message:",
-    data.message,
-  ];
+  const { subject, subjectLabel, text } = buildContactEmail(data);
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#29252D">
@@ -123,11 +110,7 @@ function buildEmail(data: ContactFormPayload) {
     </div>
   `;
 
-  return {
-    subject: `Website enquiry: ${subjectLabel}`,
-    text: lines.join("\n"),
-    html,
-  };
+  return { subject, text, html };
 }
 
 export async function POST(request: Request) {
@@ -174,11 +157,11 @@ export async function POST(request: Request) {
   const delivery = getDeliveryConfig();
 
   if (!delivery) {
-    return failure(
-      "DELIVERY_NOT_CONFIGURED",
-      "Online messaging is not connected yet. Please contact the Association by email or phone.",
-      503,
-    );
+    return NextResponse.json<ContactApiResponse>({
+      ok: true,
+      delivery: "handoff",
+      message: "Your message is ready. Open your email app and press Send to deliver it.",
+    });
   }
 
   const quota = consumeSubmissionQuota(getClientKey(request));
@@ -231,6 +214,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json<ContactApiResponse>({
     ok: true,
+    delivery: "email",
     message: "Your message has been sent. We will get back to you as soon as possible.",
   });
 }

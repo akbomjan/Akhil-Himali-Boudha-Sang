@@ -1831,6 +1831,98 @@ a.contact-info-item:focus-visible {
   outline-offset: 3px;
 }
 
+.contact-handoff-email {
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contact-handoff-email:hover {
+  color: var(--brand-accent);
+}
+
+.contact-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  margin-top: 24px;
+}
+
+.contact-handoff-open {
+  flex: 1 1 200px;
+  width: auto;
+  padding-inline: 24px;
+  text-decoration: none;
+}
+
+.contact-handoff-copy,
+.contact-handoff-reset {
+  gap: 8px;
+}
+
+.contact-handoff-copy {
+  margin-top: 0;
+}
+
+.contact-handoff-copy svg,
+.contact-handoff-reset svg {
+  flex: none;
+}
+
+.contact-handoff-reset {
+  margin-top: 18px;
+}
+
+.contact-handoff-status {
+  max-width: 480px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.contact-handoff-preview {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  overflow: hidden;
+}
+
+.contact-handoff-preview summary {
+  padding: 12px 14px;
+  color: var(--brand-primary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.contact-handoff-preview summary:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+.contact-handoff-preview-body {
+  max-height: 240px;
+  margin: 0;
+  padding: 0 14px 14px;
+  overflow: auto;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .contact-next {
   background: var(--surface);
 }

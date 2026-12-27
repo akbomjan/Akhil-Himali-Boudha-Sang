@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { AlertCircle, Check, ChevronDown, Loader2, Send } from "lucide-react";
+import { AlertCircle, Check, ChevronDown, Copy, Loader2, Mail, Send } from "lucide-react";
 import { ContactCountrySelect } from "@/components/contact-country-select";
 import {
   CONTACT_FIELD_NAMES,
   CONTACT_SUBJECTS,
+  buildContactEmail,
+  buildContactMailtoHref,
   collectContactFieldErrors,
   contactFormSchema,
   type ContactApiResponse,
@@ -26,6 +28,39 @@ type SubmitError = {
   showContactDetails: boolean;
 };
 
+type DeliveryResult =
+  | { kind: "sent" }
+  | { kind: "handoff"; mailtoHref: string; recipient: string; subject: string; body: string };
+
+type CopyStatus = "idle" | "copied" | "failed";
+
+async function copyTextToClipboard(text: string) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to the legacy copy path.
+    }
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
+}
+
 const FIELD_IDS: Record<ContactFieldName, string> = {
   fullName: "contact-full-name",
   email: "contact-email",
@@ -44,12 +79,14 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSent, setIsSent] = useState(false);
+  const [result, setResult] = useState<DeliveryResult | null>(null);
+  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const [submitError, setSubmitError] = useState<SubmitError | null>(null);
 
   const formOpenedAt = useRef<number | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const copyResetTimer = useRef<number | null>(null);
 
   const selectedCountry = getCountry(countryCode);
   const maxNationalDigits = Math.max(4, 15 - selectedCountry.dialCode.length);
@@ -61,10 +98,18 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
   }, []);
 
   useEffect(() => {
-    if (isSent) {
+    if (result) {
       successRef.current?.focus();
     }
-  }, [isSent]);
+  }, [result]);
+
+  useEffect(() => {
+    return () => {
+      if (copyResetTimer.current !== null) {
+        window.clearTimeout(copyResetTimer.current);
+      }
+    };
+  }, []);
 
   function clearFieldError(field: ContactFieldName) {
     setErrors((previous) => (previous[field] ? { ...previous, [field]: undefined } : previous));
@@ -98,9 +143,29 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
     setMessage("");
     setErrors({});
     setSubmitError(null);
-    setIsSent(false);
+    setResult(null);
+    setCopyStatus("idle");
     formOpenedAt.current = Date.now();
     requestAnimationFrame(() => nameInputRef.current?.focus());
+  }
+
+  async function handleCopyHandoff() {
+    if (result?.kind !== "handoff") {
+      return;
+    }
+
+    const copyText = `To: ${result.recipient}\nSubject: ${result.subject}\n\n${result.body}`;
+    const copied = await copyTextToClipboard(copyText);
+
+    setCopyStatus(copied ? "copied" : "failed");
+
+    if (copyResetTimer.current !== null) {
+      window.clearTimeout(copyResetTimer.current);
+    }
+
+    if (copied) {
+      copyResetTimer.current = window.setTimeout(() => setCopyStatus("idle"), 4000);
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -153,7 +218,20 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
       }
 
       if (response.ok && body?.ok) {
-        setIsSent(true);
+        if (body.delivery === "handoff") {
+          const email = buildContactEmail(parsed.data);
+          setCopyStatus("idle");
+          setResult({
+            kind: "handoff",
+            mailtoHref: buildContactMailtoHref(contactEmail, email.subject, email.text),
+            recipient: contactEmail,
+            subject: email.subject,
+            body: email.text,
+          });
+          return;
+        }
+
+        setResult({ kind: "sent" });
         return;
       }
 
@@ -171,14 +249,7 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
         return;
       }
 
-      if (code === "DELIVERY_NOT_CONFIGURED") {
-        setSubmitError({
-          title: "Online messages are not connected yet",
-          message:
-            "Your message was not sent. Please email or call the Association using the details below, and we will be glad to help.",
-          showContactDetails: true,
-        });
-      } else if (code === "RATE_LIMITED") {
+      if (code === "RATE_LIMITED") {
         setSubmitError({
           title: "Too many message attempts",
           message:
@@ -229,7 +300,7 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
     }
   }
 
-  if (isSent) {
+  if (result?.kind === "sent") {
     return (
       <div className="contact-form-success" role="status" ref={successRef} tabIndex={-1}>
         <span className="contact-success-icon" aria-hidden="true">
@@ -241,6 +312,66 @@ export function ContactForm({ contactEmail, contactPhone, phoneHref }: ContactFo
         </p>
         <button type="button" className="contact-success-reset" onClick={resetForm}>
           Send another message
+        </button>
+      </div>
+    );
+  }
+
+  if (result?.kind === "handoff") {
+    const handoffMessage = `To: ${result.recipient}\nSubject: ${result.subject}\n\n${result.body}`;
+
+    return (
+      <div className="contact-form-success contact-handoff" ref={successRef} tabIndex={-1}>
+        <span className="contact-success-icon" aria-hidden="true">
+          <Mail size={26} strokeWidth={2} />
+        </span>
+        <h3 className="font-serif">One last step to send your message.</h3>
+        <p>
+          Your message is ready and addressed to{" "}
+          <a className="contact-handoff-email" href={`mailto:${result.recipient}`}>
+            {result.recipient}
+          </a>
+          . Open your email app and press Send to deliver it.
+        </p>
+
+        <div className="contact-handoff-actions">
+          <a className="contact-submit contact-handoff-open" href={result.mailtoHref}>
+            <span>Open email app</span>
+            <Send size={17} aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            className="contact-success-reset contact-handoff-copy"
+            onClick={handleCopyHandoff}
+          >
+            {copyStatus === "copied" ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <Copy size={16} aria-hidden="true" />
+            )}
+            <span>{copyStatus === "copied" ? "Copied" : "Copy message"}</span>
+          </button>
+        </div>
+
+        <p className="contact-handoff-status" role="status">
+          {copyStatus === "copied"
+            ? `Message copied. Paste it into a new email to ${result.recipient}.`
+            : copyStatus === "failed"
+              ? "We could not copy automatically. Open the preview below and copy your message."
+              : "Using webmail? Copy the message and paste it into a new email."}
+        </p>
+
+        <details className="contact-handoff-preview">
+          <summary>Preview your message</summary>
+          <pre className="contact-handoff-preview-body">{handoffMessage}</pre>
+        </details>
+
+        <button
+          type="button"
+          className="contact-success-reset contact-handoff-reset"
+          onClick={resetForm}
+        >
+          Write another message
         </button>
       </div>
     );
