@@ -9,6 +9,7 @@ import {
   HeartPulse,
   Landmark,
 } from "lucide-react";
+import { getAcademyContent } from "@/lib/academy";
 import { getPublishedNews } from "@/lib/news";
 
 const pillars = [
@@ -120,11 +121,11 @@ export function HeritageSection() {
           />
         </div>
         <div className="feature-copy">
-          <SectionKicker>HIMALAYAN BUDDHIST HERITAGE</SectionKicker>
-          <h2 id="heritage-title" className="font-serif text-balance">Living heritage, carried forward with care.</h2>
-          <p className="feature-lead">Preserving heritage means keeping its meaning alive for the generations to come.</p>
-          <p>The Association supports the preservation of Buddhist philosophy, cultural traditions, and sacred heritage. Specific monasteries, places, and programmes will be featured once their details are confirmed.</p>
-          <Link className="text-link" href="/about">Explore our heritage commitment <ArrowRight size={16} aria-hidden="true" /></Link>
+          <SectionKicker>OUR HERITAGE</SectionKicker>
+          <h2 id="heritage-title" className="font-serif text-balance">Buddhist Heritage</h2>
+          <p className="feature-lead">Preserving Our Heritage, Inspiring Future Generations.</p>
+          <p>Rooted in the timeless teachings of Lord Buddha, the Association is committed to preserving and promoting Buddhist philosophy, Himalayan Buddhist culture, traditions and spiritual heritage. Through awareness, education and cultural preservation, we seek to pass this valuable legacy on to future generations.</p>
+          <Link className="text-link" href="/buddhist-heritage">Explore Buddhist Heritage <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>
@@ -152,21 +153,25 @@ export function NepalSection() {
   );
 }
 
-export function AcademySection() {
+export async function AcademySection() {
+  const academy = await getAcademyContent();
+
   return (
     <section className="feature-section section-pad" id="academy" aria-labelledby="academy-title">
       <div className="page-shell feature-grid academy-grid">
         <div className="feature-copy">
           <SectionKicker>LEARNING & CULTURE</SectionKicker>
-          <h2 id="academy-title" className="font-serif text-balance">Buddha Academy</h2>
-          <p className="feature-lead">A place for learning shaped by wisdom, care, and a strong sense of belonging.</p>
-          <p>The Academy represents the Association’s commitment to education and the wellbeing of young people. Further information about its learning programmes and approach will be added as verified details are available.</p>
-          <Link className="text-link" href="/contact">Learn about the Academy <ArrowRight size={16} aria-hidden="true" /></Link>
+          <h2 id="academy-title" className="font-serif text-balance">{academy.title}</h2>
+          <p className="feature-lead">{academy.subtitle}</p>
+          <p>{academy.descriptionOne}</p>
+          <p>{academy.descriptionTwo}</p>
+          <p>{academy.descriptionThree}</p>
+          <span className="text-link" data-future-url={academy.futureWebsite}>Learn about the Academy <ArrowRight size={16} aria-hidden="true" /></span>
         </div>
         <div className="feature-image-wrap">
           <Image
-            src="/images/monastery-novices-courtyard.png"
-            alt="Novice monks reading together in a Himalayan monastery courtyard; representative image, not a documented Academy programme."
+            src="/images/buddha-academy-school-courtyard.png"
+            alt="Illustrative school courtyard scene: a teacher helping students study together at a Himalayan school."
             fill
             sizes="(max-width: 800px) 100vw, 50vw"
           />
