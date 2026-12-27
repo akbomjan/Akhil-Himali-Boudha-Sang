@@ -3,6 +3,7 @@ title: Buddhist Heritage
 subtitle: Preserving Our Heritage, Inspiring Future Generations.
 heroImage: /images/buddhist-heritage-hero-monastery.png
 heroImageAlt: Young novice monks playing football in a monastery courtyard beneath colorful prayer flags, with a traditional Himalayan monastery and green hills behind them.
+heroImageCaption: Young monks at play beneath prayer flags in a Nepali monastery courtyard.
 livingHeading: A Living Heritage of Wisdom and Compassion
 livingBody: |-
   Buddhism is more than a philosophy or spiritual tradition; it is a way of life founded on compassion, wisdom, peace and respect for all living beings. The teachings of Lord Buddha have guided generations towards understanding, kindness and harmony, leaving a profound legacy that continues to inspire people across the world.

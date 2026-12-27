@@ -39,15 +39,20 @@ export async function BuddhistHeritagePageContent() {
           <h1 id="heritage-page-title" className="font-serif text-balance">{heritage.title}</h1>
           <p className="heritage-hero-subtitle font-serif">{heritage.subtitle}</p>
         </div>
-        <div className="heritage-hero-media">
-          <Image
-            src={heritage.heroImage}
-            alt={heritage.heroImageAlt}
-            fill
-            priority
-            sizes="100vw"
-          />
-        </div>
+        <figure className="heritage-hero-figure">
+          <div className="heritage-hero-media">
+            <Image
+              src={heritage.heroImage}
+              alt={heritage.heroImageAlt}
+              fill
+              priority
+              sizes="100vw"
+            />
+          </div>
+          <figcaption className="page-shell heritage-hero-caption font-serif">
+            {heritage.heroImageCaption}
+          </figcaption>
+        </figure>
       </section>
 
       <div className="page-shell heritage-article-column">

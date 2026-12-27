@@ -1768,6 +1768,10 @@ a:focus-visible {
   text-wrap: balance;
 }
 
+.heritage-hero-figure {
+  margin: 0;
+}
+
 .heritage-hero-media {
   position: relative;
   width: min(100%, 2200px);
@@ -1781,6 +1785,16 @@ a:focus-visible {
 .heritage-hero-media img {
   object-fit: cover;
   object-position: center 60%;
+}
+
+.heritage-hero-caption {
+  padding-block: clamp(12px, 1.4vw, 18px) 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .heritage-article-column {
