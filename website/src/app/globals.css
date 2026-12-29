@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./admin.css";
 
 :root {
   --background: #FAF9F6;

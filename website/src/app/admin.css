@@ -1,0 +1,159 @@
+/*
+ * Administration Portal theme.
+ * Tokens are declared on .admin-root so the public website is unaffected.
+ */
+
+.admin-root {
+  --admin-bg: #f5f6f8;
+  --admin-surface: #ffffff;
+  --admin-subtle: #f8f7fa;
+  --admin-plum: #382052;
+  --admin-plum-soft: #4c316e;
+  --admin-purple: #68418c;
+  --admin-purple-strong: #57346f;
+  --admin-orange: #c66a32;
+  --admin-orange-deep: #96481c;
+  --admin-gold: #d4a72c;
+  --admin-gold-deep: #775a0b;
+  --admin-ink: #29252d;
+  --admin-muted: #696370;
+  --admin-line: #e4e2e8;
+  --admin-success: #1f7a4d;
+  --admin-success-bg: #e9f3ec;
+  --admin-danger: #b3261e;
+  --admin-danger-soft: #fdf0ef;
+
+  color: var(--admin-ink);
+  background-color: var(--admin-bg);
+  font-family: var(--font-admin-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+@theme inline {
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-surface: var(--admin-surface);
+  --color-admin-subtle: var(--admin-subtle);
+  --color-admin-plum: var(--admin-plum);
+  --color-admin-plum-soft: var(--admin-plum-soft);
+  --color-admin-purple: var(--admin-purple);
+  --color-admin-purple-strong: var(--admin-purple-strong);
+  --color-admin-orange: var(--admin-orange);
+  --color-admin-orange-deep: var(--admin-orange-deep);
+  --color-admin-gold: var(--admin-gold);
+  --color-admin-gold-deep: var(--admin-gold-deep);
+  --color-admin-ink: var(--admin-ink);
+  --color-admin-muted: var(--admin-muted);
+  --color-admin-line: var(--admin-line);
+  --color-admin-success: var(--admin-success);
+  --color-admin-success-bg: var(--admin-success-bg);
+  --color-admin-danger: var(--admin-danger);
+  --color-admin-danger-soft: var(--admin-danger-soft);
+  --font-admin: var(--font-admin-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+.admin-root :where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--admin-purple);
+  outline-offset: 2px;
+}
+
+.admin-root .admin-on-dark :where(a, button, [role="button"], [tabindex]):focus-visible {
+  outline-color: var(--admin-gold);
+}
+
+.admin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc9d9 transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: #cfc9d9;
+  border-radius: 999px;
+}
+
+.admin-sidebar.admin-scrollbar {
+  scrollbar-color: #6a5385 transparent;
+}
+
+.admin-sidebar.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: #6a5385;
+}
+
+@keyframes admin-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes admin-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes admin-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.admin-animate-fade {
+  animation: admin-fade-in 160ms ease-out both;
+}
+
+.admin-animate-modal {
+  animation: admin-modal-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-animate-toast {
+  animation: admin-toast-in 200ms ease-out both;
+}
+
+.admin-animate-drawer {
+  animation: admin-drawer-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-login-visual {
+  background-image:
+    linear-gradient(155deg, color-mix(in srgb, var(--admin-plum) 96%, transparent) 0%, color-mix(in srgb, var(--admin-purple) 82%, transparent) 62%, color-mix(in srgb, var(--admin-plum) 90%, transparent) 100%),
+    url("/images/hero-himalayan-village.png");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-animate-fade,
+  .admin-animate-modal,
+  .admin-animate-toast,
+  .admin-animate-drawer {
+    animation: none;
+  }
+}
