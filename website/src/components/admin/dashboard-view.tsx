@@ -159,6 +159,12 @@ export function DashboardView() {
   const workDraft = work.length - workPublished;
   const newsPublished = news.filter((item) => item.status === "published").length;
   const newsScheduled = news.filter((item) => item.status === "scheduled").length;
+  const newsDraft = news.length - newsPublished - newsScheduled;
+  const newsBreakdown = [
+    `${newsPublished} published`,
+    ...(newsScheduled > 0 ? [`${newsScheduled} scheduled`] : []),
+    ...(newsDraft > 0 ? [`${newsDraft} draft`] : []),
+  ].join(" · ");
 
   const recentEnquiries = messages
     .filter((message) => message.status !== "archived")
@@ -234,7 +240,7 @@ export function DashboardView() {
           <StatCard
             label="News & Activities"
             value={news.length}
-            meta={`${newsPublished} published · ${newsScheduled} scheduled`}
+            meta={newsBreakdown}
             icon={Newspaper}
             href="/admin/news"
           />
@@ -257,7 +263,7 @@ export function DashboardView() {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+        <Card className="min-w-0 xl:col-span-2">
           <CardHeader
             title="Recent contact enquiries"
             description="The latest messages received through the public website contact form."
@@ -309,7 +315,7 @@ export function DashboardView() {
           )}
         </Card>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <Card>
             <CardHeader title="Quick actions" description="Jump straight to common tasks." />
             <div className="grid grid-cols-1 gap-2 px-5 pb-5 sm:grid-cols-2 sm:px-6">
@@ -331,7 +337,7 @@ export function DashboardView() {
             </div>
           </Card>
 
-          <Card id="website-statistics">
+          <Card id="website-statistics" className="scroll-mt-24">
             <CardHeader
               title="Content publication status"
               description="Across programmes, heritage, impact and news."
@@ -373,7 +379,7 @@ export function DashboardView() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <Card className="xl:col-span-2">
+        <Card className="min-w-0 xl:col-span-2">
           <CardHeader
             title="Recently updated website content"
             description="The latest edits across every content module."
@@ -423,7 +429,7 @@ export function DashboardView() {
           )}
         </Card>
 
-        <Card id="recent-activity" className="scroll-mt-24">
+        <Card id="recent-activity" className="min-w-0 scroll-mt-24">
           <CardHeader
             title="Recent administrative activities"
             description="A trail of actions taken in the portal."
