@@ -5,7 +5,8 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Buddhist Heritage",
-  description: "Preserving Our Heritage, Inspiring Future Generations.",
+  description:
+    "Preserving Our Heritage, Inspiring Future Generations. Explore the living heritage of Himalayan Buddhism and the Association's commitment to Buddhist heritage and culture.",
 };
 
 export default function BuddhistHeritagePage() {

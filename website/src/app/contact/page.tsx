@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with the All Nepal Himalayan Buddhist Association in Boudha, Kathmandu, for general enquiries, partnerships, education, Buddhist heritage, and humanitarian support.",
+    "We welcome your questions, ideas and conversations. Contact the All Nepal Himalayan Buddhist Association in Boudha, Kathmandu, for general enquiries, partnerships, education, Buddhist heritage and humanitarian support.",
 };
 
 export default function ContactPage() {

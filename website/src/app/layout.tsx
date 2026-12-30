@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | All Nepal Himalayan Buddhist Association",
   },
   description:
-    "Preserving Himalayan Buddhist heritage and serving people throughout Nepal through education, healthcare, and humanitarian initiatives.",
+    "Guided by Buddhist wisdom and compassion, the All Nepal Himalayan Buddhist Association preserves Himalayan Buddhist heritage and supports education, healthcare and humanitarian development across Nepal.",
   applicationName: "All Nepal Himalayan Buddhist Association",
   openGraph: {
     title: "All Nepal Himalayan Buddhist Association",

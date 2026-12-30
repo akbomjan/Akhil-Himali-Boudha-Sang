@@ -1,16 +1,28 @@
 import Image from "next/image";
+import { UserRound } from "lucide-react";
 import { getActiveBoardMembers } from "@/lib/board-members";
 
 type BoardMember = Awaited<ReturnType<typeof getActiveBoardMembers>>[number];
 
 function MemberPortrait({ member }: { member: BoardMember }) {
-  const isPlaceholder = !member.data.portrait;
+  if (!member.data.portrait) {
+    return (
+      <div
+        className="board-member-portrait board-member-portrait-placeholder"
+        role="img"
+        aria-label="Portrait not yet provided"
+      >
+        <UserRound size={44} strokeWidth={1.25} aria-hidden="true" />
+        <span>Photo to be added</span>
+      </div>
+    );
+  }
 
   return (
     <div className="board-member-portrait">
       <Image
-        src={member.data.portrait || "/images/committee-monk-portrait.png"}
-        alt={isPlaceholder ? "Generic Buddhist monk placeholder portrait; replace with a real photo" : `Portrait of ${member.data.name || "committee member"}`}
+        src={member.data.portrait}
+        alt={`Portrait of ${member.data.name || "committee member"}`}
         width={350}
         height={525}
         sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw"
@@ -46,7 +58,10 @@ export async function BoardMembersPageContent() {
         <p className="section-kicker">Leadership &amp; Governance</p>
         <h1 className="font-serif text-balance">Our Committee</h1>
         <p>
-          Meet the dedicated individuals who provide leadership, guidance and direction to the All Nepal Himalayan Buddhist Association. Their collective commitment supports our mission of preserving Buddhist heritage, advancing education and serving communities across Nepal.
+          The All Nepal Himalayan Buddhist Association is guided by a committee entrusted with supporting the organization&apos;s vision, institutional responsibilities and continued development.
+        </p>
+        <p>
+          Our committee members contribute their time and commitment towards preserving Buddhist heritage, supporting social initiatives and advancing the objectives of the Association.
         </p>
       </header>
 
@@ -61,9 +76,12 @@ export async function BoardMembersPageContent() {
 
       <section className="board-group board-group-general page-shell" aria-labelledby="general-board-title">
         <div className="board-group-heading">
-          <h2 id="general-board-title" className="font-serif">General Committee</h2>
+          <h2 id="general-board-title" className="font-serif">General Committee Members</h2>
           <p>Members (Sadasya)</p>
         </div>
+        <p className="board-group-note">
+          Names and photographs for the General Committee will be added as they are confirmed by the Association.
+        </p>
         <div className="board-member-grid">
           {generalMembers.map((member) => <MemberCard key={member.slug} member={member} />)}
         </div>

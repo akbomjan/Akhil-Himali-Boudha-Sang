@@ -66,6 +66,16 @@ export async function BuddhistHeritagePageContent() {
           <Content markdown={heritage.preservingBody} className="heritage-prose" />
         </section>
 
+        <section className="heritage-copy-section" aria-labelledby="heritage-passing-title">
+          <h2 id="heritage-passing-title" className="font-serif">{heritage.passingHeading}</h2>
+          <Content markdown={heritage.passingBody} className="heritage-prose" />
+        </section>
+
+        <section className="heritage-copy-section" aria-labelledby="heritage-commitment-title">
+          <h2 id="heritage-commitment-title" className="font-serif">{heritage.commitmentHeading}</h2>
+          <Content markdown={heritage.commitmentBody} className="heritage-prose" />
+        </section>
+
         <section className="heritage-gallery" aria-label="Himalayan Buddhist heritage in practice">
           {cards.map((card) => (
             <article className="heritage-card" key={card.title}>
@@ -83,16 +93,6 @@ export async function BuddhistHeritagePageContent() {
               </div>
             </article>
           ))}
-        </section>
-
-        <section className="heritage-copy-section" aria-labelledby="heritage-passing-title">
-          <h2 id="heritage-passing-title" className="font-serif">{heritage.passingHeading}</h2>
-          <Content markdown={heritage.passingBody} className="heritage-prose" />
-        </section>
-
-        <section className="heritage-copy-section" aria-labelledby="heritage-commitment-title">
-          <h2 id="heritage-commitment-title" className="font-serif">{heritage.commitmentHeading}</h2>
-          <Content markdown={heritage.commitmentBody} className="heritage-prose" />
         </section>
       </div>
 
