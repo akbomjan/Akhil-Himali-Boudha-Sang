@@ -18,6 +18,7 @@ export default defineConfig({
       schema: defaultSchema.extend({
         category: z.enum(newsCategories).optional(),
         imageAlt: z.string().optional(),
+        featured: z.boolean().default(false),
       }),
     }),
     about: defineCollection({

@@ -123,9 +123,17 @@ export const CONTENT_MODULES: Record<ContentModuleKey, ContentModuleDefinition> 
     bodyHelp: "Write the article body. Headings and paragraphs can be structured with Markdown.",
     statuses: ["published", "draft", "scheduled"],
     supportsSchedule: true,
-    demoCategories: ["Association News", "News", "Events", "Activities", "Announcements"],
+    demoCategories: [
+      "Association News",
+      "Education",
+      "Buddhist Heritage",
+      "Healthcare",
+      "Humanitarian Activities",
+      "Events & Celebrations",
+      "Announcements",
+    ],
     extraFields: [
-      { key: "eventDate", label: "Date of activity", type: "text", placeholder: "e.g. 18 Dec 2026" },
+      { key: "publishDate", label: "Publication date", type: "text", placeholder: "e.g. 30 Dec 2026" },
       { key: "location", label: "Location", type: "text", placeholder: "e.g. Boudha, Kathmandu" },
     ],
     listColumn: {
@@ -133,8 +141,9 @@ export const CONTENT_MODULES: Record<ContentModuleKey, ContentModuleDefinition> 
       value: (item) =>
         item.status === "scheduled" && item.scheduledFor
           ? formatScheduleLabel(item.scheduledFor)
-          : item.meta.eventDate || "—",
+          : item.meta.publishDate || "—",
     },
+    publicPath: "/news",
   },
 };
 

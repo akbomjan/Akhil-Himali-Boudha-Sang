@@ -9,9 +9,10 @@ import {
   Landmark,
   Newspaper,
 } from "lucide-react";
-import { Content, formatDate } from "v0-cms/react";
+import { Content } from "v0-cms/react";
 import { getAcademyContent } from "@/lib/academy";
-import { getPublishedNews } from "@/lib/news";
+import { getHomepageNews } from "@/lib/news";
+import { NewsCard } from "@/components/news-card";
 
 const pillars = [
   {
@@ -256,8 +257,7 @@ export function ImpactSection() {
 }
 
 export async function NewsSection() {
-  const news = await getPublishedNews();
-  const latestNews = news.slice(0, 3);
+  const latestNews = await getHomepageNews();
 
   return (
     <section className="news-section section-pad" id="news" aria-labelledby="news-title">
@@ -287,39 +287,17 @@ export async function NewsSection() {
         {latestNews.length > 0 ? (
           <div className="news-grid" data-count={latestNews.length}>
             {latestNews.map((entry) => (
-              <article className="news-card" key={entry.slug}>
-                {entry.data.image ? (
-                  <div className="news-card-image">
-                    <Image
-                      src={entry.data.image}
-                      alt={entry.data.imageAlt ?? ""}
-                      fill
-                      sizes={
-                        latestNews.length === 1
-                          ? "(max-width: 700px) 100vw, 50vw"
-                          : "(max-width: 700px) 100vw, (max-width: 900px) 50vw, 33vw"
-                      }
-                    />
-                  </div>
-                ) : null}
-                <div className="news-card-body">
-                  {(entry.data.category || entry.data.date) ? (
-                    <p className="news-meta">
-                      {entry.data.category ? <span>{entry.data.category}</span> : null}
-                      {entry.data.date ? <time dateTime={entry.data.date}>{formatDate(entry.data.date)}</time> : null}
-                    </p>
-                  ) : null}
-                  <h3><Link href={`/news/${entry.slug}`}>{entry.data.title}</Link></h3>
-                  {entry.data.description && <p className="news-card-summary">{entry.data.description}</p>}
-                  <Link
-                    className="text-link news-card-link"
-                    href={`/news/${entry.slug}`}
-                    aria-label={`Read more: ${entry.data.title}`}
-                  >
-                    Read More <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+              <NewsCard
+                key={entry.slug}
+                entry={entry}
+                imageSizes={
+                  latestNews.length === 1
+                    ? "(max-width: 700px) 100vw, 50vw"
+                    : latestNews.length === 2
+                      ? "(max-width: 700px) 100vw, 50vw"
+                      : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                }
+              />
             ))}
           </div>
         ) : (

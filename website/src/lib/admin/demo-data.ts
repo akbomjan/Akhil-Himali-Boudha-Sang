@@ -363,225 +363,306 @@ export function createDemoState(): AdminState {
       module: "news",
       title: "The Journey of All Nepal Himalayan Buddhist Association: A Legacy of Heritage, Compassion and Service",
       slug: "journey-of-all-nepal-himalayan-buddhist-association",
-      excerpt:
-        "Established in 2037 B.S., the All Nepal Himalayan Buddhist Association preserves Himalayan Buddhist heritage and serves communities across Nepal.",
-      body:
-        "The All Nepal Himalayan Buddhist Association (ANHBA), also known as Akhil Nepal Himali Boudha Sangh, was established in 2037 B.S. with a vision of preserving Buddhist heritage, promoting Himalayan Buddhist traditions and contributing to the well-being of society.\n\nRooted in the timeless values of Buddhist wisdom, compassion, peace and humanity, the Association represents a commitment to protecting cultural identity while supporting the needs and aspirations of communities across Nepal.\n\n## A Foundation Rooted in Buddhist Values\n\nBuddhism has a deep historical and cultural connection with Nepal, particularly among Himalayan communities whose traditions, philosophy, monasteries, languages and cultural practices have been passed down through generations.\n\nThe Association was established with the purpose of protecting and promoting this valuable heritage. It recognizes that preserving Buddhism is not limited to maintaining religious institutions or historical places. It also means protecting knowledge, traditions, cultural identity and the values of compassion and wisdom for future generations.\n\n## Commitment to Education and Child Welfare\n\nEducation is an essential part of the Association's commitment to society.\n\nRecognizing that many children face social and economic barriers to education, the Association has pursued an educational vision that gives particular importance to orphaned children and children from economically disadvantaged backgrounds.\n\nOne important expression of this commitment is Buddha Academy Boarding High School, an educational initiative of the Association.\n\nThe Academy reflects the belief that every child deserves an opportunity to learn, grow and build a better future, regardless of their background or religious beliefs.\n\n## A Place for Learning, Culture and Community\n\nThe Association has an institutional presence in the Bahundhara–Nayabasti area of Boudha, Kathmandu, where it owns approximately 18 ropani of land, including a school building and a monastery.\n\nThis property represents an important foundation for the Association's educational, cultural and community-related vision.\n\nThe Association seeks to develop and utilize its institutional resources in ways that support education, cultural preservation and the well-being of society.\n\n## Expanding the Vision Beyond Cultural Preservation\n\nThe Association believes that Buddhist compassion and humanity should be reflected in practical service to people.\n\nIts broader vision includes supporting access to healthcare, encouraging medical assistance for underserved communities, promoting humanitarian initiatives and contributing to community development across Nepal.\n\nParticular importance is placed on people living in remote Himalayan regions, rural communities and areas where access to essential services may be limited.\n\nThese commitments represent the Association's continuing objectives and long-term vision.\n\n## An Inclusive Commitment to All Humanity\n\nAlthough rooted in Buddhist philosophy and Himalayan cultural heritage, the Association's humanitarian commitment is not restricted by religion, caste, ethnicity, gender or geographical location.\n\nIt believes that compassion, dignity, equality and respect belong to everyone.\n\nThe Association welcomes cooperation and meaningful engagement with individuals, communities, institutions and organizations that share its commitment to education, cultural preservation, healthcare and humanitarian development.\n\n## Looking Towards the Future\n\nAs the Association continues its journey, its vision remains centred on preserving valuable heritage while responding to the changing needs of society.\n\nIt seeks to strengthen its educational initiatives, encourage the preservation of Buddhist culture, support underserved communities and build meaningful cooperation for the benefit of future generations.\n\nGuided by the wisdom of the past and the responsibilities of the present, the Association remains committed to creating a future where heritage is respected, opportunities are expanded and compassion guides collective action.\n\n## Closing Statement\n\n> Our journey is rooted in heritage, guided by wisdom and strengthened by compassion. We believe that preserving our identity and serving humanity are responsibilities that must move forward together.\n>\n> **Compassion Beyond Boundaries.**",
+      excerpt: "Established in 2037 B.S., the All Nepal Himalayan Buddhist Association preserves Himalayan Buddhist heritage and serves communities across Nepal.",
+      body: `The All Nepal Himalayan Buddhist Association (ANHBA), also known as Akhil Nepal Himali Boudha Sangh, was established in 2037 B.S. with a vision of preserving Buddhist heritage, promoting Himalayan Buddhist traditions and contributing to the well-being of society.
+
+Rooted in the timeless values of Buddhist wisdom, compassion, peace and humanity, the Association represents a commitment to protecting cultural identity while supporting the needs and aspirations of communities across Nepal.
+
+## A Foundation Rooted in Buddhist Values
+
+Buddhism has a deep historical and cultural connection with Nepal, particularly among Himalayan communities whose traditions, philosophy, monasteries, languages and cultural practices have been passed down through generations.
+
+The Association was established with the purpose of protecting and promoting this valuable heritage. It recognizes that preserving Buddhism is not limited to maintaining religious institutions or historical places. It also means protecting knowledge, traditions, cultural identity and the values of compassion and wisdom for future generations.
+
+## Commitment to Education and Child Welfare
+
+Education is an essential part of the Association's commitment to society.
+
+Recognizing that many children face social and economic barriers to education, the Association has pursued an educational vision that gives particular importance to orphaned children and children from economically disadvantaged backgrounds.
+
+One important expression of this commitment is Buddha Academy Boarding High School, an educational initiative of the Association.
+
+The Academy reflects the belief that every child deserves an opportunity to learn, grow and build a better future, regardless of their background or religious beliefs.
+
+## A Place for Learning, Culture and Community
+
+The Association has an institutional presence in the Bahundhara–Nayabasti area of Boudha, Kathmandu, where it owns approximately 18 ropani of land, including a school building and a monastery.
+
+This property represents an important foundation for the Association's educational, cultural and community-related vision.
+
+The Association seeks to develop and utilize its institutional resources in ways that support education, cultural preservation and the well-being of society.
+
+## Expanding the Vision Beyond Cultural Preservation
+
+The Association believes that Buddhist compassion and humanity should be reflected in practical service to people.
+
+Its broader vision includes supporting access to healthcare, encouraging medical assistance for underserved communities, promoting humanitarian initiatives and contributing to community development across Nepal.
+
+Particular importance is placed on people living in remote Himalayan regions, rural communities and areas where access to essential services may be limited.
+
+These commitments represent the Association's continuing objectives and long-term vision.
+
+## An Inclusive Commitment to All Humanity
+
+Although rooted in Buddhist philosophy and Himalayan cultural heritage, the Association's humanitarian commitment is not restricted by religion, caste, ethnicity, gender or geographical location.
+
+It believes that compassion, dignity, equality and respect belong to everyone.
+
+The Association welcomes cooperation and meaningful engagement with individuals, communities, institutions and organizations that share its commitment to education, cultural preservation, healthcare and humanitarian development.
+
+## Looking Towards the Future
+
+As the Association continues its journey, its vision remains centred on preserving valuable heritage while responding to the changing needs of society.
+
+It seeks to strengthen its educational initiatives, encourage the preservation of Buddhist culture, support underserved communities and build meaningful cooperation for the benefit of future generations.
+
+Guided by the wisdom of the past and the responsibilities of the present, the Association remains committed to creating a future where heritage is respected, opportunities are expanded and compassion guides collective action.
+
+## Closing Statement
+
+> Our journey is rooted in heritage, guided by wisdom and strengthened by compassion. We believe that preserving our identity and serving humanity are responsibilities that must move forward together.
+>
+> **Compassion Beyond Boundaries.**`,
       category: "Association News",
       status: "published",
       featuredImage: img("/images/monastery-novices-courtyard.png", "association-journey-monastery.png", "1.6 MB"),
-      seoTitle: "The Journey of All Nepal Himalayan Buddhist Association | ANHBA",
-      seoDescription:
-        "Established in 2037 B.S., the All Nepal Himalayan Buddhist Association preserves Himalayan Buddhist heritage and serves communities across Nepal.",
+      seoTitle: "The Journey of All Nepal Himalayan Buddhist Association: A Legacy of Heritage, Compassion and Service | ANHBA",
+      seoDescription: "Established in 2037 B.S., the All Nepal Himalayan Buddhist Association preserves Himalayan Buddhist heritage and serves communities across Nepal.",
       updatedAt: "30 Dec 2026",
       updatedBy: "Tenzing Dorje Lama",
-      meta: { eventDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
+      meta: { publishDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
     },
     {
-      id: "news-001",
+      id: "news-014",
       module: "news",
-      title: "Annual General Assembly Held at Boudha",
-      slug: "annual-general-assembly-held-at-boudha",
-      excerpt: "Members gathered to review the year's programmes and confirm the plan for 2027.",
-      body:
-        "The Association held its Annual General Assembly at Boudha, Kathmandu, bringing together executive members, general members and well-wishers.\n\nThe assembly reviewed the year's education, healthcare and heritage programmes and approved the work plan for the coming year.",
-      category: "News",
+      title: "Preserving Himalayan Buddhist Heritage for Future Generations",
+      slug: "preserving-himalayan-buddhist-heritage",
+      excerpt: "Discover the importance of protecting Buddhist philosophy, Himalayan traditions, monasteries, cultural identity and spiritual heritage for future generations.",
+      body: `Nepal holds a special place in the history of Buddhism as the birthplace of Siddhartha Gautama, Lord Buddha. For centuries, the Himalayan region has been home to monasteries, scholars, artists and communities whose lives have been shaped by Buddhist wisdom. The All Nepal Himalayan Buddhist Association believes that this heritage is a living inheritance — one that must be understood, protected and carried forward for the generations still to come.
+
+## A Heritage That Lives in Everyday Life
+
+Himalayan Buddhist heritage is expressed not only in temples and monasteries, but also in language, traditional art, music, festivals, rituals, architecture and the everyday practices of communities across the mountains. These traditions have been passed down from generation to generation, often quietly, through families, monastic centres and village life.
+
+This is why the Association speaks of heritage as something living. It is not simply a memory of the past. It is a source of identity, guidance and strength that continues to shape how people understand themselves and their place in the world.
+
+## Why Preservation Matters
+
+Preserving Buddhist heritage is an important part of protecting Nepal's cultural and spiritual identity. When traditions fade — whether a language, an art form, a ritual or a teaching — knowledge that took centuries to develop can be lost with them.
+
+The Association recognises that preserving Buddhism is not limited to maintaining religious institutions or historical places. It also means protecting knowledge, traditions, cultural identity and the values of compassion and wisdom that inspire them. Culture is closely connected to well-being: a community that understands its heritage is better able to face the changes of the modern world with confidence and dignity.
+
+## Protecting the Places That Hold Memory
+
+Monasteries, stupas and sacred sites are among the most visible expressions of Himalayan Buddhist heritage. They are places of learning, worship, hospitality and community life, and they hold the memory of generations.
+
+The Association's objectives include supporting the preservation and development of Buddhist monasteries, schools and cultural institutions. Its institutional presence in the Bahundhara–Nayabasti area of Boudha, Kathmandu, includes approximately 18 ropani of land with a school building and a monastery — a foundation the Association seeks to develop and use in ways that support education, cultural preservation and the well-being of society.
+
+## Keeping Knowledge and Traditions Alive
+
+Heritage survives through people. Buddhist philosophy, teachings, traditional craftsmanship, thangka painting, ritual music, language and festival traditions are all passed on through human relationships — from teacher to student, from elder to child, from one generation to the next.
+
+The Association is committed to promoting Buddhist teaching and Himalayan Buddhist traditions for present and future generations. It believes that cultural preservation requires awareness, education, respect and the active participation of communities themselves. Protection and promotion of this heritage is the first of the Association's core objectives, and it runs through every other area of its work.
+
+## Passing Wisdom to Future Generations
+
+The future of this heritage depends on children and young people. When they have the opportunity to learn about their history, culture and values, they are better prepared to carry them forward with understanding rather than only habit.
+
+Buddha Academy Boarding High School, an educational initiative of the Association, reflects this vision. Its educational approach is rooted in kindness, discipline, respect, cultural understanding and the importance of living together in harmony. Through education, young people are encouraged to develop wisdom alongside knowledge and to see their heritage as a source of pride and responsibility.
+
+## A Shared Responsibility
+
+Preserving heritage cannot be achieved by one organisation alone. It is a responsibility shared by families, communities, monasteries, schools, researchers, well-wishers and friends of Himalayan culture around the world.
+
+The Association welcomes cooperation and meaningful engagement with individuals, communities, institutions and organisations that share its commitment to cultural preservation and the values of wisdom, compassion and peace. Protecting heritage and serving humanity are complementary responsibilities that the Association believes must move forward together.
+
+> Preserving our heritage today is an act of compassion for tomorrow.
+>
+> **Preserving Heritage. Empowering People. Serving Humanity.**`,
+      category: "Buddhist Heritage",
       status: "published",
-      featuredImage: img("/images/community-placeholder.png", "annual-general-assembly.png", "940 KB"),
-      seoTitle: "Annual General Assembly Held at Boudha | ANHBA",
-      seoDescription: "The Association held its Annual General Assembly at Boudha, Kathmandu.",
-      updatedAt: "18 Dec 2026",
-      updatedBy: "Suman Shrestha",
-      meta: { eventDate: "18 Dec 2026", location: "Boudha, Kathmandu" },
+      featuredImage: img("/images/news-preserving-himalayan-heritage.png", "preserving-himalayan-heritage.png", "2.3 MB"),
+      seoTitle: "Preserving Himalayan Buddhist Heritage for Future Generations | ANHBA",
+      seoDescription: "Discover the importance of protecting Buddhist philosophy, Himalayan traditions, monasteries, cultural identity and spiritual heritage for future generations.",
+      updatedAt: "30 Dec 2026",
+      updatedBy: "Tenzing Dorje Lama",
+      meta: { publishDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
     },
     {
-      id: "news-002",
+      id: "news-015",
       module: "news",
-      title: "Winter Relief Reaches Dolakha Highlands",
-      slug: "winter-relief-reaches-dolakha-highlands",
-      excerpt: "Blankets, warm clothing and food supplies delivered to 180 households.",
-      body:
-        "Volunteers delivered winter relief kits to 180 households in the highlands of Dolakha district before the first heavy snows.\n\nLocal ward offices and teachers helped identify the households most in need of support.",
-      category: "Activities",
+      title: "Buddha Academy — Education with Compassion",
+      slug: "buddha-academy-education-with-compassion",
+      excerpt: "Learn about the educational vision of Buddha Academy Boarding High School and the Association's commitment to creating educational opportunities for children.",
+      body: `Education is one of the most important foundations for a better future. Every child deserves the opportunity to learn, develop their abilities and build a life with dignity. For the All Nepal Himalayan Buddhist Association, education and child welfare are not separate from its values — they are the way those values become practical.
+
+An important expression of this commitment is Buddha Academy Boarding High School, an educational initiative of the Association.
+
+## An Educational Initiative Rooted in Values
+
+Buddha Academy Boarding High School was established with a vision of nurturing young minds through education, compassion and Buddhist values. It reflects the Association's belief that every child deserves an opportunity to learn, grow and build a better future, regardless of their background or religious beliefs.
+
+The Academy is committed to promoting education and creating opportunities for children, particularly those who are orphaned or from economically disadvantaged backgrounds. It welcomes children from all backgrounds and seeks to contribute to a more educated, compassionate and inclusive society.
+
+## Education with Compassion
+
+Many children in Nepal face social and economic barriers to education. The Association believes that a child's background should never become a barrier to learning and opportunity.
+
+That is why the Academy's vision gives particular importance to children who need support the most. Its approach is guided by compassion — seeing each child with dignity, recognising their potential and encouraging them to develop their abilities with confidence.
+
+## Learning Beyond the Classroom
+
+The Academy believes that education should develop not only academic knowledge but also character, responsibility and respect for others. Its educational philosophy emphasises:
+
+- Learning and personal development.
+- Kindness, discipline and mutual respect.
+- Cultural understanding and social harmony.
+- Confidence, creativity and responsible citizenship.
+- Equal respect for children from all backgrounds.
+
+These principles shape the way the Academy seeks to create an environment where children are treated with dignity, encouraged to ask questions and guided towards a positive future.
+
+## Values That Shape Daily Life
+
+Inspired by Buddhist values, the Academy recognises the importance of compassion, honesty, discipline, mindfulness and respect for all living beings. These values are not treated as abstract ideas. They are intended to encourage children to develop a thoughtful approach to life, to understand others and to contribute positively to the society around them.
+
+Learning, kindness and cultural understanding belong together. The Academy seeks to cultivate an atmosphere in which children from different backgrounds live and learn together in harmony.
+
+## A Foundation for the Future
+
+The Association's institutional presence in the Bahundhara–Nayabasti area of Boudha, Kathmandu, includes approximately 18 ropani of land with a school building and a monastery. This property represents an important foundation for the Association's educational, cultural and community-related vision.
+
+The Association seeks to develop and utilise these institutional resources in ways that support education, cultural preservation and the well-being of society. Its long-term objective is to contribute to a society where a child's background does not become a barrier to education and opportunity.
+
+## An Invitation to Cooperate
+
+Meaningful education is built through cooperation. The Association welcomes individuals, organisations, well-wishers and partners who share its commitment to education and child welfare, and it is always open to meaningful conversations about how to create opportunities for children.
+
+Every child deserves an environment where they can learn, grow and discover their potential.
+
+> Education with Compassion, Learning with Purpose.
+>
+> **Every child deserves an opportunity to learn, grow and build a better future.**`,
+      category: "Education",
       status: "published",
-      featuredImage: img("/images/hero-himalayan-village.png", "dolakha-winter-relief.png", "2.4 MB"),
-      seoTitle: "Winter Relief Reaches Dolakha Highlands | ANHBA",
-      seoDescription: "Winter relief delivered to highland families in Dolakha district.",
-      updatedAt: "10 Dec 2026",
-      updatedBy: "Suman Shrestha",
-      meta: { eventDate: "10 Dec 2026", location: "Dolakha" },
+      featuredImage: img("/images/news-buddha-academy-education.png", "buddha-academy-education.png", "2.5 MB"),
+      seoTitle: "Buddha Academy — Education with Compassion | ANHBA",
+      seoDescription: "Learn about the educational vision of Buddha Academy Boarding High School and the Association's commitment to creating educational opportunities for children.",
+      updatedAt: "30 Dec 2026",
+      updatedBy: "Tenzing Dorje Lama",
+      meta: { publishDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
     },
     {
-      id: "news-003",
+      id: "news-016",
       module: "news",
-      title: "Buddha Academy Celebrates Graduation Day",
-      slug: "buddha-academy-celebrates-graduation-day",
-      excerpt: "Students, parents and teachers celebrate the graduating class of the academy.",
-      body:
-        "Buddha Academy will celebrate its graduating class with a ceremony of speeches, songs and traditional dance.\n\nParents, teachers and supporters are invited to join the celebration in the school courtyard.",
-      category: "Events",
-      status: "scheduled",
-      scheduledFor: "2027-01-15T09:00",
-      featuredImage: img("/images/buddha-academy-school-courtyard.png", "graduation-day.png", "1.8 MB"),
-      seoTitle: "Buddha Academy Graduation Day | ANHBA",
-      seoDescription: "Buddha Academy celebrates its graduating class in Boudha.",
-      updatedAt: "23 Dec 2026",
-      updatedBy: "Dawa Phuti Sherpa",
-      meta: { eventDate: "15 Jan 2027", location: "Buddha Academy, Boudha" },
-    },
-    {
-      id: "news-004",
-      module: "news",
-      title: "New Heritage Archive Launches Online",
-      slug: "new-heritage-archive-launches-online",
-      excerpt: "A growing digital collection of photographs, stories and articles on Himalayan heritage.",
-      body:
-        "The Association has launched an online heritage archive to share articles, photographs and oral histories from Himalayan communities.\n\nThe archive will grow as community members and researchers contribute materials.",
-      category: "News",
+      title: "Extending Healthcare and Support to Underserved Communities",
+      slug: "healthcare-and-community-support",
+      excerpt: "Explore the Association's vision of encouraging healthcare access, medical assistance and support for people living in remote and underserved communities.",
+      body: `Good health is fundamental to human dignity. Yet for many people in Nepal — especially in remote Himalayan regions and underserved rural communities — access to basic healthcare remains a significant challenge. The All Nepal Himalayan Buddhist Association believes that compassion must express itself in practical care for people, and its vision includes encouraging better access to healthcare and medical assistance for those who need it most.
+
+## The Challenge of Access
+
+In remote and underserved communities, simple needs can become serious difficulties. Distance from hospitals and clinics, challenging terrain, limited transport, and a shortage of health workers can delay care, raise costs and discourage people from seeking help early.
+
+The Association recognises that healthcare access is not only a question of infrastructure. Dignity, awareness and trust also matter. People are more likely to seek care when they feel respected, informed and supported.
+
+## Healthcare as an Expression of Compassion
+
+The Association's commitment to healthcare grows directly from its Buddhist values of compassion, wisdom and service to humanity. It believes that care should be offered without discrimination — regardless of religion, caste, ethnicity, gender or geographical location.
+
+Among the Association's core objectives is to encourage access to healthcare and medical assistance for underserved and remote communities. This objective expresses the belief that helping others and improving human well-being are meaningful responsibilities.
+
+## Working Through Cooperation
+
+Improving access to healthcare is too large a task for any single organisation. The Association seeks to encourage initiatives and cooperation that can help improve access to healthcare and medical assistance, especially in rural and remote areas of Nepal.
+
+It aspires to work with individuals, institutions and responsible partners — including medical professionals, community groups, social organisations and well-wishers — who share its commitment to health and human dignity. Cooperation and awareness are central to the Association's approach to serving society.
+
+## From Awareness to Assistance
+
+The Association understands healthcare support in a broad sense. It includes practical medical assistance and support for people facing healthcare challenges. It also includes health awareness — helping communities understand prevention, well-being and when to seek care.
+
+Its vision is to contribute towards healthier communities where people can access the care and support they need, with dignity and hope. Even small acts of care, offered consistently and respectfully, can make a meaningful difference in the lives of individuals and families.
+
+## Serving People Across Nepal
+
+The Association's vision extends beyond its home in Boudha, Kathmandu. It believes that meaningful social development requires attention to communities in cities, villages, remote Himalayan regions and underserved parts of Nepal.
+
+Particular importance is placed on people living in remote Himalayan regions, rural communities and areas where access to essential services may be limited. Its commitment is to support initiatives that improve access to healthcare and to extend support to people who need it most.
+
+## An Ongoing Commitment
+
+The Association presents these commitments as continuing objectives and a long-term vision, not as claims of finished work. Building healthier communities takes patience, partnership and sustained effort.
+
+The Association therefore welcomes cooperation and meaningful engagement from those who share its commitment to healthcare and humanitarian development. Guided by the values of compassion and service, it seeks to be part of a shared effort to extend care and support to underserved communities across Nepal.
+
+> Caring for the health of others is one of the most direct ways that compassion becomes action.
+>
+> **Compassion Beyond Boundaries.**`,
+      category: "Healthcare",
       status: "published",
-      featuredImage: img("/images/buddhist-heritage-art-culture.jpeg", "heritage-archive.png", "1.9 MB"),
-      seoTitle: "New Heritage Archive Launches Online | ANHBA",
-      seoDescription: "The Association's online archive of Himalayan Buddhist heritage.",
-      updatedAt: "28 Nov 2026",
-      updatedBy: "Suman Shrestha",
-      meta: { eventDate: "28 Nov 2026", location: "Online" },
+      featuredImage: img("/images/news-healthcare-and-community-support.png", "healthcare-and-community-support.png", "2.6 MB"),
+      seoTitle: "Extending Healthcare and Support to Underserved Communities | ANHBA",
+      seoDescription: "Explore the Association's vision of encouraging healthcare access, medical assistance and support for people living in remote and underserved communities.",
+      updatedAt: "30 Dec 2026",
+      updatedBy: "Tenzing Dorje Lama",
+      meta: { publishDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
     },
     {
-      id: "news-005",
+      id: "news-017",
       module: "news",
-      title: "Health Camp Planned for Humla District",
-      slug: "health-camp-planned-for-humla-district",
-      excerpt: "A mobile health camp with doctors and medicines is being organised for spring.",
-      body:
-        "Planning is under way for a mobile health camp in Humla district, bringing doctors, nurses and medicines to remote settlements.\n\nThe camp will include general consultations, eye screening and dental care.",
-      category: "Announcements",
-      status: "scheduled",
-      scheduledFor: "2027-02-02T08:30",
-      featuredImage: img("/images/himalayan-valley-placeholder.png", "humla-health-camp.png", "1.2 MB"),
-      seoTitle: "Health Camp Planned for Humla District | ANHBA",
-      seoDescription: "A mobile health camp is being planned for remote Humla district.",
-      updatedAt: "22 Dec 2026",
-      updatedBy: "Anju Lama",
-      meta: { eventDate: "2 Feb 2027", location: "Humla District" },
-    },
-    {
-      id: "news-006",
-      module: "news",
-      title: "Monastic Education Workshop Series",
-      slug: "monastic-education-workshop-series",
-      excerpt: "Teachers from monastic schools shared methods for teaching heritage and language.",
-      body:
-        "Teachers from monasteries across the Kathmandu Valley joined a three-day workshop on methods for teaching Buddhist heritage, Tibetan language and ethics.\n\nParticipating schools will receive teaching materials developed during the workshop.",
-      category: "Activities",
+      title: "Compassion Beyond Boundaries — Serving Humanity",
+      slug: "compassion-beyond-boundaries",
+      excerpt: "Understand the Association's inclusive commitment to humanitarian development, community well-being and service to people regardless of their background.",
+      body: `At the heart of the All Nepal Himalayan Buddhist Association's identity is a simple conviction: compassion has no boundaries. Although the Association is rooted in Buddhist philosophy and Himalayan cultural heritage, its humanitarian commitment is not restricted by religion, caste, ethnicity, gender or geographical location. It believes that compassion, dignity, equality and respect belong to everyone.
+
+## A Commitment Rooted in Buddhist Values
+
+Buddhist wisdom, compassion, peace and humanity are not only teachings to be studied. They are values to be practiced in the way people treat one another. The Association believes that helping others and improving human well-being are meaningful responsibilities.
+
+Its work is guided by six values: compassion, wisdom, equality and inclusion, peace and harmony, service to humanity, and cultural preservation. Together, they describe a vision of a society where people care for one another and live together with mutual respect.
+
+## Serving People Regardless of Background
+
+The Association believes that every individual deserves dignity, respect and equal opportunities, regardless of background or belief. This commitment is the foundation of its humanitarian work.
+
+Its inclusive approach welcomes and serves people from all communities. It also welcomes cooperation and meaningful engagement with individuals, communities, institutions and organisations — whatever their own background — that share its commitment to education, cultural preservation, healthcare and humanitarian development.
+
+## What Humanitarian Development Means
+
+A compassionate society is built when people support one another and work together for the common good. The Association believes in the importance of humanitarian assistance, community cooperation and initiatives that improve people's quality of life.
+
+Its vision includes encouraging support for vulnerable communities, promoting inclusion and contributing to opportunities that strengthen social well-being across Nepal. The Association aspires to work with individuals, institutions and responsible partners to extend meaningful support where it is needed.
+
+## Community Well-being and Shared Responsibility
+
+Communities are strongest when people look out for one another. The Association encourages mutual understanding, peaceful coexistence and respect among different communities and cultures, and it believes that cultural understanding, education, healthcare and humanitarian service can bring people closer together.
+
+Building a more compassionate society is a shared responsibility. It involves families, neighbours, community groups, institutions and partners at every level — each contributing what they can with kindness and respect.
+
+## Preserving Identity While Serving Humanity
+
+For the Association, preserving heritage and serving humanity are complementary responsibilities that must move forward together. Guided by the wisdom of the past and responding to the needs of the present, the Association remains committed to protecting cultural identity while contributing to the well-being of society.
+
+This balance is reflected in every area of its work: education, healthcare, cultural preservation and humanitarian development. Cultural roots give direction and identity; service gives those values expression in the world.
+
+## An Invitation to Cooperate
+
+The Association is always open to meaningful conversations, new partnerships and opportunities to work together. It invites individuals, organisations, well-wishers and friends who share its vision to join in this journey of compassion and service.
+
+Whether through collaboration, knowledge, resources or support, shared effort can help extend opportunities and hope to more communities across Nepal.
+
+> Our journey is rooted in heritage, guided by wisdom and strengthened by compassion. We believe that preserving our identity and serving humanity are responsibilities that must move forward together.
+>
+> **Compassion Beyond Boundaries.**`,
+      category: "Humanitarian Activities",
       status: "published",
-      featuredImage: img("/images/monastery-novices-courtyard.png", "monastic-education-workshop.png", "1.4 MB"),
-      seoTitle: "Monastic Education Workshop Series | ANHBA",
-      seoDescription: "Monastic teachers join a workshop on heritage and language education.",
-      updatedAt: "15 Nov 2026",
-      updatedBy: "Dawa Phuti Sherpa",
-      meta: { eventDate: "15 Nov 2026", location: "Boudha" },
-    },
-    {
-      id: "news-007",
-      module: "news",
-      title: "Volunteer Orientation Session",
-      slug: "volunteer-orientation-session",
-      excerpt: "New volunteers were introduced to the Association's programmes and values.",
-      body:
-        "New volunteers joined an orientation session covering the Association's programmes, safeguarding practices and the values of compassionate service.\n\nVolunteers will support school activities and community programmes during the coming months.",
-      category: "Activities",
-      status: "published",
-      featuredImage: img("/images/community-placeholder.png", "volunteer-orientation.png", "940 KB"),
-      seoTitle: "Volunteer Orientation Session | ANHBA",
-      seoDescription: "New volunteers join an orientation session at the Association.",
-      updatedAt: "30 Oct 2026",
-      updatedBy: "Suman Shrestha",
-      meta: { eventDate: "30 Oct 2026", location: "Kathmandu" },
-    },
-    {
-      id: "news-008",
-      module: "news",
-      title: "Monsoon Relief Distribution Completed",
-      slug: "monsoon-relief-distribution-completed",
-      excerpt: "Food and household supplies reached families affected by monsoon landslides.",
-      body:
-        "Following monsoon landslides in eastern Nepal, relief materials were delivered to affected families in coordination with local authorities.\n\nThe Association thanks all volunteers and supporters who contributed.",
-      category: "Activities",
-      status: "published",
-      featuredImage: img("/images/himalayan-valley-placeholder.png", "monsoon-relief.png", "1.2 MB"),
-      seoTitle: "Monsoon Relief Distribution Completed | ANHBA",
-      seoDescription: "Relief supplies reach families affected by monsoon landslides.",
-      updatedAt: "21 Sep 2026",
-      updatedBy: "Anju Lama",
-      meta: { eventDate: "21 Sep 2026", location: "Eastern Nepal" },
-    },
-    {
-      id: "news-009",
-      module: "news",
-      title: "Partnership Signed for Village Schools",
-      slug: "partnership-signed-for-village-schools",
-      excerpt: "A new partnership will support learning materials for three village schools.",
-      body:
-        "The Association has signed a partnership agreement to provide learning materials, teacher training and library support for three village schools.\n\nThe programme begins in the new academic year.",
-      category: "News",
-      status: "published",
-      featuredImage: img("/images/buddha-academy-school-courtyard.png", "village-school-partnership.png", "1.8 MB"),
-      seoTitle: "Partnership Signed for Village Schools | ANHBA",
-      seoDescription: "A new partnership supports three village schools in Nepal.",
-      updatedAt: "02 Sep 2026",
-      updatedBy: "Suman Shrestha",
-      meta: { eventDate: "2 Sep 2026", location: "Kathmandu" },
-    },
-    {
-      id: "news-010",
-      module: "news",
-      title: "Buddhist Heritage Lecture Series Concludes",
-      slug: "buddhist-heritage-lecture-series-concludes",
-      excerpt: "A four-part public lecture series explored Himalayan Buddhist art and history.",
-      body:
-        "The four-part public lecture series on Himalayan Buddhist art and history concluded with a well-attended session on sacred festivals.\n\nRecordings and reading lists will be shared with registered participants.",
-      category: "Events",
-      status: "published",
-      featuredImage: img("/images/buddhist-heritage-hero-monastery.png", "heritage-lectures.png", "2.1 MB"),
-      seoTitle: "Buddhist Heritage Lecture Series Concludes | ANHBA",
-      seoDescription: "The public lecture series on Himalayan Buddhist heritage concludes.",
-      updatedAt: "14 Aug 2026",
-      updatedBy: "Dawa Phuti Sherpa",
-      meta: { eventDate: "14 Aug 2026", location: "Boudha" },
-    },
-    {
-      id: "news-011",
-      module: "news",
-      title: "Annual General Assembly 2026 — Draft Programme",
-      slug: "annual-general-assembly-2026-draft-programme",
-      excerpt: "Draft programme for the assembly, awaiting final approval from the executive committee.",
-      body:
-        "This draft programme outlines the agenda for the Annual General Assembly, including the annual report and the proposed work plan.\n\nIt will be published once confirmed by the executive committee.",
-      category: "News",
-      status: "draft",
-      featuredImage: null,
-      seoTitle: "Annual General Assembly 2026 — Draft Programme | ANHBA",
-      seoDescription: "Draft programme for the Association's Annual General Assembly.",
-      updatedAt: "05 Dec 2026",
-      updatedBy: "Dawa Phuti Sherpa",
-      meta: { eventDate: "18 Dec 2026", location: "Boudha, Kathmandu" },
-    },
-    {
-      id: "news-012",
-      module: "news",
-      title: "New Committee Members Appointed",
-      slug: "new-committee-members-appointed",
-      excerpt: "Draft announcement welcoming newly appointed members to the committee.",
-      body:
-        "The Association welcomes newly appointed committee members who will support the next phase of programmes.\n\nFull biographies will be published after the appointments are confirmed.",
-      category: "Announcements",
-      status: "draft",
-      featuredImage: img("/images/community-placeholder.png", "committee-announcement.png", "940 KB"),
-      seoTitle: "New Committee Members Appointed | ANHBA",
-      seoDescription: "The Association welcomes newly appointed committee members.",
-      updatedAt: "01 Dec 2026",
-      updatedBy: "Dawa Phuti Sherpa",
-      meta: { eventDate: "1 Dec 2026", location: "Boudha, Kathmandu" },
+      featuredImage: img("/images/news-compassion-beyond-boundaries.png", "compassion-beyond-boundaries.png", "2.6 MB"),
+      seoTitle: "Compassion Beyond Boundaries — Serving Humanity | ANHBA",
+      seoDescription: "Understand the Association's inclusive commitment to humanitarian development, community well-being and service to people regardless of their background.",
+      updatedAt: "30 Dec 2026",
+      updatedBy: "Tenzing Dorje Lama",
+      meta: { publishDate: "30 Dec 2026", location: "Boudha, Kathmandu" },
     },
   ];
 

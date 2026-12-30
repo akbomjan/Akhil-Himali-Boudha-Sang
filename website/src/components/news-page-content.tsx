@@ -31,12 +31,14 @@ export async function NewsPageContent() {
               <article className="news-article-card" key={entry.slug}>
                 {entry.data.image ? (
                   <div className="news-article-image">
-                    <Image
-                      src={entry.data.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    />
+                    <Link href={`/news/${entry.slug}`} tabIndex={-1} aria-hidden="true">
+                      <Image
+                        src={entry.data.image}
+                        alt={entry.data.imageAlt ?? ""}
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                      />
+                    </Link>
                   </div>
                 ) : null}
                 <div className="news-article-copy">
@@ -48,8 +50,12 @@ export async function NewsPageContent() {
                   ) : null}
                   <h3><Link href={`/news/${entry.slug}`}>{entry.data.title}</Link></h3>
                   {entry.data.description && <p>{entry.data.description}</p>}
-                  <Link className="text-link news-card-link" href={`/news/${entry.slug}`}>
-                    Read More <ArrowRight size={15} aria-hidden="true" />
+                  <Link
+                    className="text-link news-card-link"
+                    href={`/news/${entry.slug}`}
+                    aria-label={`Read article: ${entry.data.title}`}
+                  >
+                    Read Article <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
               </article>

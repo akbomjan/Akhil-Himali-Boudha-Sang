@@ -3,6 +3,8 @@ import config from "../../v0-cms.config";
 
 const cms = createCms({ config });
 
+export type NewsListEntry = Awaited<ReturnType<typeof getPublishedNews>>[number];
+
 export async function getPublishedNews() {
   "use cache";
 
@@ -10,6 +12,14 @@ export async function getPublishedNews() {
   return entries
     .filter((entry) => entry.data.status === "published")
     .sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? ""));
+}
+
+export async function getHomepageNews() {
+  "use cache";
+
+  const entries = await getPublishedNews();
+  const featured = entries.filter((entry) => entry.data.featured);
+  return (featured.length > 0 ? featured : entries).slice(0, 4);
 }
 
 export async function getPublishedNewsEntry(slug: string) {
