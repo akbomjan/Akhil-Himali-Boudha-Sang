@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "Our Committee",
   description:
-    "Meet the committee guiding the All Nepal Himalayan Buddhist Association's work preserving Buddhist heritage and serving communities across Nepal.",
+    "Meet the Executive Committee and General Committee members guiding the All Nepal Himalayan Buddhist Association's work preserving Buddhist heritage and serving communities across Nepal.",
 };
 
 export default function BoardMembersPage() {

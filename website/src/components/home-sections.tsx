@@ -1,38 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
   HeartHandshake,
   HeartPulse,
   Landmark,
+  Newspaper,
 } from "lucide-react";
+import { Content } from "v0-cms/react";
 import { getAcademyContent } from "@/lib/academy";
-import { getPublishedNews } from "@/lib/news";
+import { getHomepageNews } from "@/lib/news";
+import { NewsCard } from "@/components/news-card";
 
 const pillars = [
   {
     title: "Education & Child Welfare",
-    description: "Creating space for learning, care, and the confidence to shape a brighter future.",
+    description:
+      "Supporting access to education and creating opportunities for children, particularly those who are orphaned or from economically disadvantaged backgrounds.",
+    linkLabel: "Explore Education Initiatives",
+    href: "/our-work#education",
     icon: BookOpen,
   },
   {
-    title: "Buddhist Heritage & Preservation",
-    description: "Honouring the traditions, places, and teachings that connect generations.",
-    icon: Landmark,
-  },
-  {
-    title: "Healthcare & Medical Services",
-    description: "Supporting wellbeing through compassionate care and community health.",
+    title: "Healthcare & Medical Support",
+    description:
+      "Working towards better access to healthcare and medical support, particularly for people living in remote and underserved communities.",
+    linkLabel: "Explore Healthcare Initiatives",
+    href: "/our-work#healthcare",
     icon: HeartPulse,
   },
   {
+    title: "Buddhist Heritage & Culture",
+    description:
+      "Preserving Buddhist philosophy, Himalayan Buddhist traditions, cultural identity, sacred heritage and spiritual knowledge for future generations.",
+    linkLabel: "Explore Buddhist Heritage",
+    href: "/buddhist-heritage",
+    icon: Landmark,
+  },
+  {
     title: "Humanitarian & Community Development",
-    description: "Working alongside communities with dignity, solidarity, and respect.",
+    description:
+      "Encouraging compassion, cooperation and community support through initiatives that promote dignity, inclusion and the well-being of people.",
+    linkLabel: "Explore Our Community Work",
+    href: "/our-work#humanitarian",
     icon: HeartHandshake,
   },
+];
+
+const impactAreas = [
+  { label: "Education and child welfare", href: "/our-impact#education" },
+  { label: "Healthcare and community well-being", href: "/our-impact#healthcare" },
+  { label: "Cultural preservation", href: "/our-impact#heritage" },
+  { label: "Humanitarian commitment", href: "/our-impact#humanitarian" },
 ];
 
 function SectionKicker({ children }: { children: React.ReactNode }) {
@@ -55,9 +76,12 @@ export function HeroSection() {
       <div className="hero-content page-shell">
         <SectionKicker>ALL NEPAL HIMALAYAN BUDDHIST ASSOCIATION</SectionKicker>
         <h1 id="hero-title" className="font-serif text-balance">Compassion Beyond Boundaries.</h1>
-        <p className="hero-supporting">Preserving Buddhist heritage and creating opportunities for education, healthcare and a better life for every Nepali.</p>
+        <p className="hero-supporting">Preserving Heritage. Empowering People. Serving Humanity.</p>
+        <p className="hero-description">
+          Rooted in Buddhist wisdom and guided by compassion, the All Nepal Himalayan Buddhist Association works to preserve Himalayan Buddhist heritage and support education, healthcare and humanitarian development across Nepal.
+        </p>
         <div className="hero-actions">
-          <Link className="button button-gold" href="/#work">Explore Our Work <ArrowDown size={16} aria-hidden="true" /></Link>
+          <Link className="button button-gold" href="/our-work">Explore Our Work <ArrowRight size={16} aria-hidden="true" /></Link>
           <Link className="button button-outline" href="/about">About Us <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
@@ -68,13 +92,29 @@ export function HeroSection() {
 export function IntroductionSection() {
   return (
     <section className="intro-section page-shell" id="about" aria-labelledby="intro-title">
-      <div className="intro-heading">
-        <SectionKicker>WHO WE ARE</SectionKicker>
-        <h2 id="intro-title" className="font-serif text-balance">A shared commitment to people, heritage, and compassion.</h2>
+      <div className="intro-content">
+        <div className="intro-heading">
+          <SectionKicker>WHO WE ARE</SectionKicker>
+          <h2 id="intro-title" className="font-serif text-balance">A Commitment to Heritage and Humanity</h2>
+        </div>
+        <div className="intro-copy">
+          <p>The All Nepal Himalayan Buddhist Association is a national organization established with a vision of preserving Buddhist heritage while contributing to the well-being of society.</p>
+          <p>Inspired by the teachings of Lord Buddha, the Association believes in compassion, wisdom, equality and service to humanity. Its work brings together cultural preservation, education, healthcare and humanitarian initiatives.</p>
+          <p>Based in Boudha, Kathmandu, the Association seeks to create opportunities, support communities and preserve the cultural and spiritual traditions that form an important part of Nepal&apos;s heritage.</p>
+          <p>Our commitment is not limited by religion, caste, ethnicity or geography. We believe that compassion and humanity belong to everyone.</p>
+          <Link className="button button-gold section-action" href="/about">
+            Discover Our Association <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-      <div className="intro-copy">
-        <p className="intro-lead">Rooted in Buddhist values, the Association preserves Himalayan heritage and serves people throughout Nepal through education, healthcare, child welfare, and humanitarian support.</p>
-        <Link className="text-link" href="/about">Learn about the Association <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      <div className="intro-media">
+        <Image
+          src="/images/who-we-are-himalayan-community.png"
+          alt="A Buddhist monk sharing an open book with four smiling schoolchildren below a golden Buddha statue, with a Himalayan monastery, snow-capped peaks and community members gathered in the sunrise light."
+          width={1536}
+          height={1024}
+          sizes="(max-width: 900px) 100vw, 50vw"
+        />
       </div>
     </section>
   );
@@ -87,18 +127,20 @@ export function WorkSection() {
         <div className="section-heading-row">
           <div>
             <SectionKicker>OUR WORK</SectionKicker>
-            <h2 id="work-title" className="font-serif text-balance">Rooted in compassion.<br />Focused on people.</h2>
+            <h2 id="work-title" className="font-serif text-balance">Our Areas of Work</h2>
           </div>
-          <p className="section-heading-note">Four connected areas guide the Association’s service and long-term commitment to communities throughout Nepal.</p>
+          <p className="section-heading-note">
+            Our commitment to society is reflected in four important areas. Each represents our belief that preserving heritage and improving human well-being must go hand in hand.
+          </p>
         </div>
         <div className="pillar-grid">
-          {pillars.map(({ title, description, icon: Icon }) => (
+          {pillars.map(({ title, description, linkLabel, href, icon: Icon }) => (
             <article className="pillar-item" key={title}>
               <span className="pillar-icon"><Icon size={22} strokeWidth={1.5} aria-hidden="true" /></span>
               <h3>{title}</h3>
               <p>{description}</p>
-              <Link className="pillar-link" href="/#involved" aria-label={`Learn how to support ${title}`}>
-                <ArrowUpRight size={17} aria-hidden="true" />
+              <Link className="pillar-link" href={href}>
+                {linkLabel} <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </article>
           ))}
@@ -114,17 +156,20 @@ export function HeritageSection() {
       <div className="page-shell feature-grid">
         <div className="feature-image-wrap">
           <Image
-            src="/images/heritage-path-placeholder.png"
-            alt="A stone path and stupa in a forested Himalayan landscape; representative image, not a documented Association site."
+            src="/images/buddhist-heritage-monasteries.png"
+            alt="A Himalayan monastery set among forested mountains."
             fill
             sizes="(max-width: 800px) 100vw, 50vw"
           />
         </div>
         <div className="feature-copy">
-          <SectionKicker>OUR HERITAGE</SectionKicker>
-          <h2 id="heritage-title" className="font-serif text-balance">Buddhist Heritage</h2>
-          <p className="feature-lead">Preserving Our Heritage, Inspiring Future Generations.</p>
-          <p>Rooted in the timeless teachings of Lord Buddha, the Association is committed to preserving and promoting Buddhist philosophy, Himalayan Buddhist culture, traditions and spiritual heritage. Through awareness, education and cultural preservation, we seek to pass this valuable legacy on to future generations.</p>
+          <SectionKicker>BUDDHIST HERITAGE</SectionKicker>
+          <h2 id="heritage-title" className="font-serif text-balance">Preserving Our Heritage, Inspiring Future Generations.</h2>
+          <p className="feature-lead">
+            Nepal holds a special place in the history of Buddhism as the birthplace of Siddhartha Gautama, Lord Buddha. Its Buddhist heritage lives through monasteries, sacred places, traditional art, languages, festivals, rituals and the everyday practices of Himalayan communities.
+          </p>
+          <p>The Association is committed to promoting Buddhist philosophy and preserving the cultural and spiritual traditions passed down through generations.</p>
+          <p>We believe that protecting heritage is not only about preserving historical places and objects. It is also about keeping wisdom, compassion, traditions and cultural identity alive.</p>
           <Link className="text-link" href="/buddhist-heritage">Explore Buddhist Heritage <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
@@ -144,10 +189,14 @@ export function NepalSection() {
         />
       </div>
       <div className="nepal-copy">
-        <SectionKicker>A COMMITMENT ACROSS NEPAL</SectionKicker>
-        <h2 id="nepal-title" className="font-serif text-balance">Serving communities, wherever care is needed.</h2>
-        <p>The Association’s vision is national in spirit and grounded in compassion. Its work brings together education, heritage, healthcare, and community development—guided by the needs and dignity of people.</p>
-        <Link className="text-link" href="/about">Our commitment in action <ArrowRight size={16} aria-hidden="true" /></Link>
+        <SectionKicker>OUR WORK ACROSS NEPAL</SectionKicker>
+        <h2 id="nepal-title" className="font-serif text-balance">Serving Communities Beyond Boundaries</h2>
+        <p>The Association&apos;s vision extends beyond its home in Boudha, Kathmandu. We believe that meaningful social development requires attention to communities in cities, villages, remote Himalayan regions and underserved parts of Nepal.</p>
+        <p>Our commitment is to support initiatives that improve access to education, healthcare, cultural preservation and humanitarian assistance.</p>
+        <p>Through cooperation, community engagement and responsible partnerships, we aspire to extend opportunities and support to people who need them most.</p>
+        <Link className="button button-gold section-action" href="/our-work">
+          Explore Our Work <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -160,13 +209,10 @@ export async function AcademySection() {
     <section className="feature-section section-pad" id="academy" aria-labelledby="academy-title">
       <div className="page-shell feature-grid academy-grid">
         <div className="feature-copy">
-          <SectionKicker>LEARNING & CULTURE</SectionKicker>
-          <h2 id="academy-title" className="font-serif text-balance">{academy.title}</h2>
-          <p className="feature-lead">{academy.subtitle}</p>
-          <p>{academy.descriptionOne}</p>
-          <p>{academy.descriptionTwo}</p>
-          <p>{academy.descriptionThree}</p>
-          <span className="text-link" data-future-url={academy.futureWebsite}>Learn about the Academy <ArrowRight size={16} aria-hidden="true" /></span>
+          <SectionKicker>BUDDHA ACADEMY</SectionKicker>
+          <h2 id="academy-title" className="font-serif text-balance">{academy.subtitle}</h2>
+          <Content markdown={academy.homeSummary} className="feature-prose" />
+          <Link className="text-link" href="/buddha-academy">Discover Buddha Academy <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="feature-image-wrap">
           <Image
@@ -182,24 +228,27 @@ export async function AcademySection() {
 }
 
 export function ImpactSection() {
-  const impactAreas = [
-    "Learning and opportunity",
-    "Heritage and cultural continuity",
-    "Health and wellbeing",
-    "Resilient, connected communities",
-  ];
-
   return (
     <section className="impact-section section-pad" id="impact" aria-labelledby="impact-title">
       <div className="page-shell impact-layout">
         <div className="impact-intro">
           <SectionKicker>OUR IMPACT</SectionKicker>
-          <h2 id="impact-title" className="font-serif text-balance">A commitment measured in lives touched—not numbers invented.</h2>
-          <p>We will share clear, verified information about our work as it becomes available. For now, our impact framework reflects the areas where the Association is committed to making a difference.</p>
+          <h2 id="impact-title" className="font-serif text-balance">Creating Meaningful Change Through Compassion</h2>
+          <p>The true value of an organization is reflected in the lives it seeks to support and the positive change it works towards.</p>
+          <p>The Association believes that access to education, healthcare, cultural identity and community support can contribute to a stronger and more compassionate society.</p>
+          <p>Our impact is guided by a long-term commitment to people, heritage and community well-being. We aim to build meaningful initiatives that respond to real needs and create opportunities for future generations.</p>
+          <Link className="button button-gold section-action" href="/our-impact">
+            Discover Our Impact <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
         <ul className="impact-list">
           {impactAreas.map((area) => (
-            <li key={area}><span>{area}</span><ArrowUpRight size={18} aria-hidden="true" /></li>
+            <li key={area.href}>
+              <Link href={area.href}>
+                <span>{area.label}</span>
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
           ))}
         </ul>
       </div>
@@ -208,37 +257,55 @@ export function ImpactSection() {
 }
 
 export async function NewsSection() {
-  const news = await getPublishedNews();
+  const latestNews = await getHomepageNews();
 
   return (
     <section className="news-section section-pad" id="news" aria-labelledby="news-title">
       <div className="page-shell">
-        <div className="section-heading-row news-heading">
-          <div>
-            <SectionKicker>NEWS & ACTIVITIES</SectionKicker>
-            <h2 id="news-title" className="font-serif text-balance">Stories of service and shared purpose.</h2>
+        <div className="news-intro">
+          <div className="news-intro-heading">
+            <SectionKicker>NEWS &amp; ACTIVITIES</SectionKicker>
+            <h2 id="news-title" className="font-serif text-balance">News, Activities &amp; Updates</h2>
           </div>
-          {news.length > 0 && <span className="news-note">Updates will be shared as they are confirmed.</span>}
+          <div className="news-intro-copy">
+            <p>Stay connected with the All Nepal Himalayan Buddhist Association through our latest news, organizational updates, educational initiatives, cultural events and community activities.</p>
+            <p>Discover the stories, events and developments that reflect our continued commitment to preserving Buddhist heritage and serving humanity.</p>
+          </div>
         </div>
-        {news.length > 0 ? (
-          <div className="news-grid">
-            {news.slice(0, 3).map((entry) => (
-              <article className="news-card" key={entry.slug}>
-                <p className="news-date">{entry.data.date}</p>
-                <h3>{entry.data.title}</h3>
-                {entry.data.description && <p>{entry.data.description}</p>}
-              </article>
+
+        {latestNews.length > 0 ? (
+          <div className="news-grid" data-count={latestNews.length}>
+            {latestNews.map((entry) => (
+              <NewsCard
+                key={entry.slug}
+                entry={entry}
+                imageSizes={
+                  latestNews.length === 1
+                    ? "(max-width: 700px) 100vw, 50vw"
+                    : latestNews.length === 2
+                      ? "(max-width: 700px) 100vw, 50vw"
+                      : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                }
+              />
             ))}
           </div>
         ) : (
-          <div className="news-empty">
-            <span className="news-empty-icon"><BookOpen size={22} strokeWidth={1.5} aria-hidden="true" /></span>
+          <div className="news-empty news-empty-panel">
+            <span className="news-empty-icon">
+              <Newspaper size={24} strokeWidth={1.5} aria-hidden="true" />
+            </span>
             <div>
-              <h3>Updates will appear here.</h3>
-              <p>Verified news and activity stories will be added as they are ready to share.</p>
+              <h3>Stories Are on the Way</h3>
+              <p>Published news, activities and community updates from the Association will appear here. Please visit again soon.</p>
             </div>
           </div>
         )}
+
+        <div className="news-actions">
+          <Link className="button button-gold" href="/news">
+            View All News &amp; Activities <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

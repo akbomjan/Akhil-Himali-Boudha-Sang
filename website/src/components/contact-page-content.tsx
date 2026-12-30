@@ -13,13 +13,22 @@ export async function ContactPageContent() {
         <div>
           <p className="section-kicker font-mono">Contact</p>
           <h1 id="contact-title" className="font-serif text-balance">
-            Get in Touch
+            Contact Us
           </h1>
         </div>
-        <p className="contact-lead text-pretty">
-          We welcome your questions, suggestions, partnership enquiries and messages. Please
-          complete the form below, and our team will be happy to connect with you.
-        </p>
+        <div className="contact-hero-copy">
+          <p className="contact-subtitle font-serif text-balance">
+            We Welcome Your Questions, Ideas and Conversations.
+          </p>
+          <p className="contact-lead text-pretty">
+            Whether you would like to learn more about the Association, discuss a potential
+            collaboration, enquire about Buddha Academy or connect with us regarding our work, we
+            would be pleased to hear from you.
+          </p>
+          <p className="contact-lead text-pretty">
+            Please contact us using the details below or send a message through the contact form.
+          </p>
+        </div>
       </section>
 
       <section className="contact-main page-shell" aria-label="Contact information and message form">
@@ -92,13 +101,13 @@ export async function ContactPageContent() {
       <section className="contact-next section-pad" aria-labelledby="contact-next-title">
         <div className="page-shell contact-next-inner">
           <div>
-            <p className="section-kicker font-mono">OUR WORK</p>
+            <p className="section-kicker font-mono">GET INVOLVED</p>
             <h2 id="contact-next-title" className="font-serif">
-              Learn more about the Association.
+              There are many ways to connect with our work.
             </h2>
           </div>
-          <Link className="button button-gold" href="/about">
-            About Us <ArrowUpRight size={16} aria-hidden="true" />
+          <Link className="button button-gold" href="/get-involved">
+            Get Involved <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>

@@ -7,20 +7,24 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const navigation = [
-  { label: "Home", href: "/#home" },
+  { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Committee", href: "/board-members" },
-  { label: "Our Work", href: "/#work" },
-  { label: "Buddha Academy", href: "/#academy" },
+  { label: "Our Work", href: "/our-work" },
+  { label: "Buddha Academy", href: "/buddha-academy" },
   { label: "Buddhist Heritage", href: "/buddhist-heritage" },
-  { label: "Our Impact", href: "/#impact" },
-  { label: "News & Activities", href: "/#news" },
-  { label: "Get Involved", href: "/#involved", cta: true },
+  { label: "Our Impact", href: "/our-impact" },
+  { label: "News & Activities", href: "/news" },
+  { label: "Get Involved", href: "/get-involved", cta: true },
   { label: "Contact", href: "/contact" },
 ];
 
 function isCurrentPage(href: string, pathname: string) {
-  return href === pathname || (pathname === "/" && href === "/#home");
+  if (href === "/") {
+    return pathname === "/";
+  }
+
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
