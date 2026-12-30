@@ -90,18 +90,29 @@ export function HeroSection() {
 export function IntroductionSection() {
   return (
     <section className="intro-section page-shell" id="about" aria-labelledby="intro-title">
-      <div className="intro-heading">
-        <SectionKicker>WHO WE ARE</SectionKicker>
-        <h2 id="intro-title" className="font-serif text-balance">A Commitment to Heritage and Humanity</h2>
+      <div className="intro-content">
+        <div className="intro-heading">
+          <SectionKicker>WHO WE ARE</SectionKicker>
+          <h2 id="intro-title" className="font-serif text-balance">A Commitment to Heritage and Humanity</h2>
+        </div>
+        <div className="intro-copy">
+          <p>The All Nepal Himalayan Buddhist Association is a national organization established with a vision of preserving Buddhist heritage while contributing to the well-being of society.</p>
+          <p>Inspired by the teachings of Lord Buddha, the Association believes in compassion, wisdom, equality and service to humanity. Its work brings together cultural preservation, education, healthcare and humanitarian initiatives.</p>
+          <p>Based in Boudha, Kathmandu, the Association seeks to create opportunities, support communities and preserve the cultural and spiritual traditions that form an important part of Nepal&apos;s heritage.</p>
+          <p>Our commitment is not limited by religion, caste, ethnicity or geography. We believe that compassion and humanity belong to everyone.</p>
+          <Link className="button button-gold section-action" href="/about">
+            Discover Our Association <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-      <div className="intro-copy">
-        <p>The All Nepal Himalayan Buddhist Association is a national organization established with a vision of preserving Buddhist heritage while contributing to the well-being of society.</p>
-        <p>Inspired by the teachings of Lord Buddha, the Association believes in compassion, wisdom, equality and service to humanity. Its work brings together cultural preservation, education, healthcare and humanitarian initiatives.</p>
-        <p>Based in Boudha, Kathmandu, the Association seeks to create opportunities, support communities and preserve the cultural and spiritual traditions that form an important part of Nepal&apos;s heritage.</p>
-        <p>Our commitment is not limited by religion, caste, ethnicity or geography. We believe that compassion and humanity belong to everyone.</p>
-        <Link className="button button-gold section-action" href="/about">
-          Discover Our Association <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+      <div className="intro-media">
+        <Image
+          src="/images/who-we-are-himalayan-community.png"
+          alt="A Buddhist monk sharing an open book with four smiling schoolchildren below a golden Buddha statue, with a Himalayan monastery, snow-capped peaks and community members gathered in the sunrise light."
+          width={1536}
+          height={1024}
+          sizes="(max-width: 900px) 100vw, 50vw"
+        />
       </div>
     </section>
   );

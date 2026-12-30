@@ -460,10 +460,32 @@ a:focus-visible {
 
 .intro-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(36px, 8vw, 112px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
   padding-block: var(--section-space);
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 620px;
+}
+
+.intro-media {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 10%, transparent);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 22px 50px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.intro-media img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .intro-heading h2,
@@ -2414,6 +2436,20 @@ a.contact-info-item:focus-visible {
   .feature-grid,
   .academy-grid {
     gap: 40px;
+  }
+
+  .intro-section {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 36px;
+  }
+
+  .intro-content {
+    max-width: 660px;
+  }
+
+  .intro-media {
+    max-width: 760px;
   }
 
   .feature-image-wrap {
