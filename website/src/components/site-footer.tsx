@@ -3,16 +3,10 @@ import Link from "next/link";
 import { getAboutContent } from "@/lib/about";
 
 const footerLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Our Committee", href: "/board-members" },
-  { label: "Our Work", href: "/our-work" },
-  { label: "Buddha Academy", href: "/buddha-academy" },
-  { label: "Buddhist Heritage", href: "/buddhist-heritage" },
-  { label: "Our Impact", href: "/our-impact" },
-  { label: "News & Activities", href: "/news" },
-  { label: "Get Involved", href: "/get-involved" },
-  { label: "Contact", href: "/contact" },
+  { label: "About the Association", href: "/about" },
+  { label: "Our work", href: "/#work" },
+  { label: "Buddha Academy", href: "/#academy" },
+  { label: "News & activities", href: "/#news" },
 ];
 
 export async function SiteFooter() {
@@ -48,22 +42,23 @@ export async function SiteFooter() {
               <span className="brand-name-en">ALL NEPAL HIMALAYAN BUDDHIST ASSOCIATION</span>
             </span>
           </Link>
-          <p className="footer-description">{about.footerDescription}</p>
-          <p className="footer-slogan">{about.slogan}</p>
+          <p className="footer-slogan">Compassion Beyond Boundaries.</p>
         </div>
 
         <nav className="footer-navigation" aria-label="Footer navigation">
           <p className="footer-label">Explore</p>
-          <div className="footer-navigation-columns">
-            {[footerLinks.slice(0, 5), footerLinks.slice(5)].map((column, index) => (
-              <div className="footer-navigation-column" key={index}>
-                {column.map((link) => (
-                  <Link key={link.href} href={link.href}>{link.label}</Link>
-                ))}
-              </div>
-            ))}
-          </div>
+          {footerLinks.map((link) => (
+            <Link key={link.href} href={link.href}>{link.label}</Link>
+          ))}
         </nav>
+
+        <div className="footer-focus">
+          <p className="footer-label">Our focus</p>
+          <Link href="/#work">Education &amp; child welfare</Link>
+          <Link href="/buddhist-heritage">Buddhist heritage &amp; preservation</Link>
+          <Link href="/#work">Healthcare &amp; medical services</Link>
+          <Link href="/#work">Humanitarian &amp; community development</Link>
+        </div>
 
         <div className="footer-contact-copy">
           <p className="footer-label">Contact</p>
@@ -75,8 +70,8 @@ export async function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom page-shell">
-        <span>© 2026 {about.organization}. All Rights Reserved.</span>
-        <span>{about.supportingStatement}</span>
+        <span>© 2026 {about.organization}</span>
+        <span>Preserving heritage. Serving humanity.</span>
       </div>
     </footer>
   );

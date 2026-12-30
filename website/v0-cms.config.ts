@@ -17,6 +17,7 @@ export default defineConfig({
       label: "News & Activities",
       schema: defaultSchema.extend({
         category: z.enum(newsCategories).optional(),
+        imageAlt: z.string().optional(),
       }),
     }),
     about: defineCollection({

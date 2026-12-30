@@ -24,7 +24,7 @@ export function NewsArticlePageContent({ entry }: { entry: NewsEntry }) {
         </header>
         {data.image ? (
           <figure className="news-article-hero">
-            <Image src={data.image} alt="" fill priority sizes="100vw" />
+            <Image src={data.image} alt={data.imageAlt ?? ""} fill priority sizes="100vw" />
           </figure>
         ) : null}
         <Content markdown={body} className="article-prose" />

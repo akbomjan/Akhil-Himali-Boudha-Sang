@@ -123,7 +123,7 @@ export const CONTENT_MODULES: Record<ContentModuleKey, ContentModuleDefinition> 
     bodyHelp: "Write the article body. Headings and paragraphs can be structured with Markdown.",
     statuses: ["published", "draft", "scheduled"],
     supportsSchedule: true,
-    demoCategories: ["News", "Events", "Activities", "Announcements"],
+    demoCategories: ["Association News", "News", "Events", "Activities", "Announcements"],
     extraFields: [
       { key: "eventDate", label: "Date of activity", type: "text", placeholder: "e.g. 18 Dec 2026" },
       { key: "location", label: "Location", type: "text", placeholder: "e.g. Boudha, Kathmandu" },

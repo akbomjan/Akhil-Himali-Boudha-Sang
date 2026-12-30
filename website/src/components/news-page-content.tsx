@@ -49,7 +49,7 @@ export async function NewsPageContent() {
                   <h3><Link href={`/news/${entry.slug}`}>{entry.data.title}</Link></h3>
                   {entry.data.description && <p>{entry.data.description}</p>}
                   <Link className="text-link news-card-link" href={`/news/${entry.slug}`}>
-                    Read the full update <ArrowRight size={15} aria-hidden="true" />
+                    Read More <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
