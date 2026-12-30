@@ -263,24 +263,13 @@ export async function NewsSection() {
     <section className="news-section section-pad" id="news" aria-labelledby="news-title">
       <div className="page-shell">
         <div className="news-intro">
-          <div className="news-intro-content">
-            <div className="news-intro-heading">
-              <SectionKicker>NEWS &amp; ACTIVITIES</SectionKicker>
-              <h2 id="news-title" className="font-serif text-balance">News, Activities &amp; Updates</h2>
-            </div>
-            <div className="news-intro-copy">
-              <p>Stay connected with the All Nepal Himalayan Buddhist Association through our latest news, organizational updates, educational initiatives, cultural events and community activities.</p>
-              <p>Discover the stories, events and developments that reflect our continued commitment to preserving Buddhist heritage and serving humanity.</p>
-            </div>
+          <div className="news-intro-heading">
+            <SectionKicker>NEWS &amp; ACTIVITIES</SectionKicker>
+            <h2 id="news-title" className="font-serif text-balance">News, Activities &amp; Updates</h2>
           </div>
-          <div className="news-intro-media">
-            <Image
-              src="/images/buddhist-heritage-hero-monastery.png"
-              alt="Young novice monks playing football in a monastery courtyard beneath colorful prayer flags, with a traditional Himalayan monastery and green hills behind them."
-              width={1672}
-              height={941}
-              sizes="(max-width: 900px) 100vw, 50vw"
-            />
+          <div className="news-intro-copy">
+            <p>Stay connected with the All Nepal Himalayan Buddhist Association through our latest news, organizational updates, educational initiatives, cultural events and community activities.</p>
+            <p>Discover the stories, events and developments that reflect our continued commitment to preserving Buddhist heritage and serving humanity.</p>
           </div>
         </div>
 
