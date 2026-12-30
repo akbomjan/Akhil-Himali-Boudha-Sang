@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   HeartPulse,
   Landmark,
+  Newspaper,
 } from "lucide-react";
 import { Content, formatDate } from "v0-cms/react";
 import { getAcademyContent } from "@/lib/academy";
@@ -256,56 +257,88 @@ export function ImpactSection() {
 
 export async function NewsSection() {
   const news = await getPublishedNews();
+  const latestNews = news.slice(0, 3);
 
   return (
     <section className="news-section section-pad" id="news" aria-labelledby="news-title">
       <div className="page-shell">
-        <div className="section-heading-row news-heading">
-          <div>
-            <SectionKicker>NEWS &amp; ACTIVITIES</SectionKicker>
-            <h2 id="news-title" className="font-serif text-balance">News, Activities &amp; Updates</h2>
-            <p className="news-intro">
-              Stay connected with the Association&apos;s activities, announcements, educational initiatives, cultural events and community-related updates.
-            </p>
+        <div className="news-intro">
+          <div className="news-intro-content">
+            <div className="news-intro-heading">
+              <SectionKicker>NEWS &amp; ACTIVITIES</SectionKicker>
+              <h2 id="news-title" className="font-serif text-balance">News, Activities &amp; Updates</h2>
+            </div>
+            <div className="news-intro-copy">
+              <p>Stay connected with the All Nepal Himalayan Buddhist Association through our latest news, organizational updates, educational initiatives, cultural events and community activities.</p>
+              <p>Discover the stories, events and developments that reflect our continued commitment to preserving Buddhist heritage and serving humanity.</p>
+            </div>
           </div>
-          <Link className="text-link news-all-link" href="/news">
-            Visit News &amp; Activities <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div className="news-intro-media">
+            <Image
+              src="/images/buddhist-heritage-hero-monastery.png"
+              alt="Young novice monks playing football in a monastery courtyard beneath colorful prayer flags, with a traditional Himalayan monastery and green hills behind them."
+              width={1672}
+              height={941}
+              sizes="(max-width: 900px) 100vw, 50vw"
+            />
+          </div>
         </div>
-        {news.length > 0 ? (
-          <div className="news-grid">
-            {news.slice(0, 3).map((entry) => (
+
+        {latestNews.length > 0 ? (
+          <div className="news-grid" data-count={latestNews.length}>
+            {latestNews.map((entry) => (
               <article className="news-card" key={entry.slug}>
                 {entry.data.image ? (
                   <div className="news-card-image">
                     <Image
                       src={entry.data.image}
-                      alt=""
+                      alt={entry.data.imageAlt ?? ""}
                       fill
-                      sizes="(max-width: 700px) 100vw, 33vw"
+                      sizes={
+                        latestNews.length === 1
+                          ? "(max-width: 700px) 100vw, 50vw"
+                          : "(max-width: 700px) 100vw, (max-width: 900px) 50vw, 33vw"
+                      }
                     />
                   </div>
                 ) : null}
-                {(entry.data.category || entry.data.date) ? (
-                  <p className="news-meta">
-                    {entry.data.category ? <span>{entry.data.category}</span> : null}
-                    {entry.data.date ? <span>{formatDate(entry.data.date)}</span> : null}
-                  </p>
-                ) : null}
-                <h3><Link href={`/news/${entry.slug}`}>{entry.data.title}</Link></h3>
-                {entry.data.description && <p>{entry.data.description}</p>}
-                <Link className="text-link news-card-link" href={`/news/${entry.slug}`}>
-                  Read the update <ArrowRight size={15} aria-hidden="true" />
-                </Link>
+                <div className="news-card-body">
+                  {(entry.data.category || entry.data.date) ? (
+                    <p className="news-meta">
+                      {entry.data.category ? <span>{entry.data.category}</span> : null}
+                      {entry.data.date ? <time dateTime={entry.data.date}>{formatDate(entry.data.date)}</time> : null}
+                    </p>
+                  ) : null}
+                  <h3><Link href={`/news/${entry.slug}`}>{entry.data.title}</Link></h3>
+                  {entry.data.description && <p className="news-card-summary">{entry.data.description}</p>}
+                  <Link
+                    className="text-link news-card-link"
+                    href={`/news/${entry.slug}`}
+                    aria-label={`Read more: ${entry.data.title}`}
+                  >
+                    Read More <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
         ) : (
-          <div className="news-empty">
-            <span className="news-empty-icon"><BookOpen size={22} strokeWidth={1.5} aria-hidden="true" /></span>
-            <p>Updates and activities will be shared here. Please visit again to stay connected with the Association.</p>
+          <div className="news-empty news-empty-panel">
+            <span className="news-empty-icon">
+              <Newspaper size={24} strokeWidth={1.5} aria-hidden="true" />
+            </span>
+            <div>
+              <h3>Stories Are on the Way</h3>
+              <p>Published news, activities and community updates from the Association will appear here. Please visit again soon.</p>
+            </div>
           </div>
         )}
+
+        <div className="news-actions">
+          <Link className="button button-gold" href="/news">
+            View All News &amp; Activities <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );
